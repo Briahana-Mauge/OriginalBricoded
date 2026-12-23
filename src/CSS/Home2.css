@@ -1026,3 +1026,5 @@ a{
 }
 @media only screen and (max-width: 500px) { .home-split #white_text .about-header p { font-size: 14px; } }
 .home-split #white_text .about-header p { margin-top: 14px; }
+.home-split #white_text .skills { margin: 0 auto; }
+.home-split #white_text h5 { text-align: center; }
