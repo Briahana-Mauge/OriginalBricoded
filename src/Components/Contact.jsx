@@ -2,6 +2,9 @@ import React from 'react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { AiOutlineFilePdf, AiOutlineMail } from 'react-icons/ai'
 
+// Paste a resume link here to show the Resume icon again.
+const RESUME_URL = '';
+
 const Contact = (props) => {
     console.log(props)
     if (props.className === 'main other-pages' || props.sidebar) {
@@ -25,13 +28,15 @@ const Contact = (props) => {
                     <label><FaLinkedinIn className={`icon contact sidebarIcon ${props.className}`} /><p>LinkedIn</p></label>
                 </a>
 
-                <a
-                    target='_blank'
-                    href='https://docs.google.com/document/d/1mIMbMChCLFeGLR2leAZxgg0ArX7juJlKLCcp71IYJF0/edit?usp=sharing'
-                    className={`icon contact otherIcon ${props.className}`}
-                    rel='noopener noreferrer'>
-                    <label><AiOutlineFilePdf className={`icon contact otherIcon sidebarIcon ${props.className}`} /><p>Resume</p></label>
-                </a>
+                {RESUME_URL && (
+                    <a
+                        target='_blank'
+                        href={RESUME_URL}
+                        className={`icon contact otherIcon ${props.className}`}
+                        rel='noopener noreferrer'>
+                        <label><AiOutlineFilePdf className={`icon contact otherIcon sidebarIcon ${props.className}`} /><p>Resume</p></label>
+                    </a>
+                )}
 
                 <a
                     href='mailto:bricoded@gmail.com'
@@ -65,15 +70,17 @@ const Contact = (props) => {
                     <label><FaLinkedinIn className={`icon contact ${props.className}`} /><p>LinkedIn</p></label>
                 </a>
 
-                <a
-                    target='_blank'
-                    href='https://docs.google.com/document/d/1mIMbMChCLFeGLR2leAZxgg0ArX7juJlKLCcp71IYJF0/edit?usp=sharing'
-                    className={`icon contact ${props.className}`}
-                    rel='noopener noreferrer'
-                    onMouseEnter={() => { return (props.setIsShown('Resume'), props.setFiller('Résumé')) }}
-                    onMouseLeave={() => { return (props.setIsShown(false), props.setFiller('')) }} >
-                    <label><AiOutlineFilePdf className={`icon contact ${props.className}`} /><p>Resume</p></label>
-                </a>
+                {RESUME_URL && (
+                    <a
+                        target='_blank'
+                        href={RESUME_URL}
+                        className={`icon contact ${props.className}`}
+                        rel='noopener noreferrer'
+                        onMouseEnter={() => { return (props.setIsShown('Resume'), props.setFiller('Résumé')) }}
+                        onMouseLeave={() => { return (props.setIsShown(false), props.setFiller('')) }} >
+                        <label><AiOutlineFilePdf className={`icon contact ${props.className}`} /><p>Resume</p></label>
+                    </a>
+                )}
 
                 <a
                     href='mailto:bricoded@gmail.com'
