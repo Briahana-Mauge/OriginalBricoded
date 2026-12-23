@@ -96,3 +96,6 @@ body {
 .bm-overlay {
   background: rgba(0, 0, 0, 0.3);
 }
+
+/* Center the icons in the side menu, however many there are */
+.bm-menu .contact-icons { left: 0; right: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80px; justify-content: center; }

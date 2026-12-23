@@ -46,40 +46,6 @@ class HamburgerMenu extends React.Component {
           <Link onClick={() => this.closeMenu()} className="menu-item" to="/days-of-code">Days of Code</Link>
           {/* <Button /> */}
           <Contact className = 'menu' sidebar = 'sidebar'/>
-          {/* <div className = 'Contact-icons'>
-            
-
-            <a
-                target='_blank'
-                href='https://github.com/Briahana-Mauge'
-                className='icon contact'
-                rel='noopener noreferrer'>
-                <FaGithub className='icon contact' />
-            </a>
-
-            <a
-                target='_blank'
-                href='https://www.linkedin.com/in/bmauge/'
-                className='icon contact'
-                rel='noopener noreferrer'>
-                <FaLinkedinIn className='icon contact' />
-            </a>
-
-            <a
-                target='_blank'
-                href='https://docs.google.com/document/d/1xkq1KqpZ4ycZ17BtYJ6Jtu5AXyAslX9RXDLNcrjk7iM/edit?usp=sharing'
-                className='icon contact'
-                rel='noopener noreferrer'>
-                <AiOutlineFilePdf className='icon contact' />
-            </a>
-
-            <a
-                href='mailto:briahanamauge@pursuit.org'
-                className='icon contact'>
-                <AiOutlineMail className='icon contact' />
-            </a>
-
-        </div> */}
         </Menu>
       </div>
     )

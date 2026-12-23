@@ -959,3 +959,45 @@ a{
         margin-left: -2.5%;
     }
 }
+
+/* Home layout: lets the panels grow with the text. Overrides the rules above. */
+.home-split { display: flex; flex-direction: row-reverse; min-height: 100vh; background-color: #EDF778; }
+.home-split #right, .home-split #left { width: 50%; margin: 0; }
+.home-split #right { position: static; height: auto; min-height: 100vh; align-items: center; }
+.home-split #info, .home-split #white_box, .home-split #white_text {
+  position: static; height: auto; margin: 0; overflow: visible;
+}
+.home-split #white_text { max-width: 440px; padding: 40px 24px; }
+.home-split #left { position: sticky; top: 0; align-self: flex-start; height: 100vh; }
+
+@media only screen and (max-width: 850px) {
+  .home-split { flex-direction: column-reverse; }
+  .home-split #right, .home-split #left { width: 100%; }
+  .home-split #right { min-height: 0; }
+  .home-split #left { position: relative; height: 70vh; min-height: 420px; }
+}
+
+.home-split .contact-icons { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80px; }
+.home-split #right, .home-split #white_box, .home-split #white_text, .home-split #info { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.home-split #info, .home-split #white_box { width: 100%; display: flex; justify-content: center; }
+.home-split #white_text .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+.home-split .skills .icon { max-width: 100%; }
+.home-split #white_text { max-width: 500px; }
+.home-split #white_text .skills { max-width: 400px; margin: 0 auto; }
+
+/* Keep the split colors running the full height of the page, however long it gets. */
+.home-split { display: flex; background: linear-gradient(to right, #215de9 50%, #EDF778 50%); }
+@media only screen and (max-width: 850px) { .home-split { background: #EDF778; } }
+
+/* Center the words inside the laptop screen */
+.home-split #blue_text { position: relative; box-sizing: border-box; width: 100%; max-width: 472px; margin: 0; }
+.home-split #blue_text img { display: block; width: 100%; height: auto; }
+.home-split #blue_text .filler { display: block; position: absolute; left: 16px; right: 16px; width: auto; top: calc(35.9% + 4px); transform: translateY(-50%); text-align: center; }
+.home-split #blue_text .filler > p { display: block; margin: 0; font-size: 44px; line-height: 1; }
+@media only screen and (max-width: 850px) {
+  .home-split #blue_text { max-width: 360px; }
+  .home-split #blue_text .filler > p { font-size: 8vw; }
+}
+@media only screen and (min-width: 450px) and (max-width: 850px) {
+  .home-split #blue_text .filler > p { font-size: 36px; }
+}
