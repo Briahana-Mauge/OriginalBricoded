@@ -14,7 +14,7 @@ const Home2 = (props) => {
     const [filler, setFiller] = useState(false);
     console.log(props.src);
     return (
-        <>
+        <div className='home-split'>
             <div id='right'>
                 <div id='info'>
                     <div id='white_box'>
@@ -47,7 +47,7 @@ const Home2 = (props) => {
                 <Contact className='home' setIsShown={setIsShown} isShown={isShown}
                     setFiller={setFiller} />
             </div>
-        </>
+        </div>
     )
 }
 
