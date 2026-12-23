@@ -988,3 +988,16 @@ a{
 /* Keep the split colors running the full height of the page, however long it gets. */
 .home-split { display: flex; background: linear-gradient(to right, #215de9 50%, #EDF778 50%); }
 @media only screen and (max-width: 850px) { .home-split { background: #EDF778; } }
+
+/* Center the words inside the laptop screen */
+.home-split #blue_text { position: relative; box-sizing: border-box; width: 100%; max-width: 472px; margin: 0; }
+.home-split #blue_text img { display: block; width: 100%; height: auto; }
+.home-split #blue_text .filler { display: block; position: absolute; left: 16px; right: 16px; width: auto; top: calc(35.9% + 4px); transform: translateY(-50%); text-align: center; }
+.home-split #blue_text .filler > p { display: block; margin: 0; font-size: 44px; line-height: 1; }
+@media only screen and (max-width: 850px) {
+  .home-split #blue_text { max-width: 360px; }
+  .home-split #blue_text .filler > p { font-size: 8vw; }
+}
+@media only screen and (min-width: 450px) and (max-width: 850px) {
+  .home-split #blue_text .filler > p { font-size: 36px; }
+}
