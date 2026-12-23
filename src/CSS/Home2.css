@@ -1010,3 +1010,19 @@ a{
 @media only screen and (min-width: 450px) and (max-width: 850px) {
   .home-split #blue_text .filler > p { font-size: 36px; }
 }
+
+/* Left-aligned About section */
+.home-split #white_text { text-align: left; }
+.home-split #white_text .about p { line-height: 1.55; }
+.home-split #white_text .skills { text-align: center; max-width: 360px; margin: 0 0 0 -14px; }
+
+/* Photo beside the name */
+.home-split .about-header { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; }
+.home-split .about-header .about-photo { width: 112px; height: 112px; flex: none; border-radius: 50%; object-fit: cover; }
+.home-split .about-header h1, .home-split .about-header p { margin: 0; }
+@media only screen and (max-width: 400px) {
+  .home-split .about-header { gap: 14px; }
+  .home-split .about-header .about-photo { width: 88px; height: 88px; }
+}
+@media only screen and (max-width: 500px) { .home-split #white_text .about-header p { font-size: 14px; } }
+.home-split #white_text .about-header p { margin-top: 14px; }
