@@ -1044,3 +1044,9 @@ a{
   .home-split #white_text .skills label { margin: 0; }
   .home-split #white_text .skills .icon { font-size: clamp(30px, 5.8vh, 56px); }
 }
+
+/* Note explaining the retro theme, under the contact icons */
+.home-split .retro-note { max-width: 320px; margin: 20px auto 0; padding: 0 16px; text-align: center; font-size: 10px; font-style: italic; color: #EFF885; }
+/* The crown hint is for mice only; touch screens have the bottom link */
+.home-split .retro-hint { display: none; margin-top: 10px; }
+@media (hover: hover) { .home-split .retro-hint { display: block; } }

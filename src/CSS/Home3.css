@@ -1,0 +1,63 @@
+/* White home page. Every rule starts with .home-accent so the split screen is untouched. */
+.home-accent {
+  position: relative; box-sizing: border-box; min-height: 100vh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 6vw;
+  padding: 56px 5vw; background: #fff; color: #000;
+}
+.home-accent .accent { position: absolute; pointer-events: none; }
+.home-accent .accent-top-left { top: 0; left: 0; width: 120px; height: 88px; background: #EFF885; }
+.home-accent .accent-top-right { top: 0; right: 0; width: 34vw; height: 28px; background: #245CE2; }
+.home-accent .accent-bottom-left { bottom: 0; left: 0; width: 34vw; height: 28px; background: #245CE2; }
+.home-accent .accent-bottom-right { bottom: 0; right: 0; width: 120px; height: 56px; background: #EFF885; }
+
+.home-accent .accent-brand { flex: 0 1 360px; }
+.home-accent .accent-laptop { position: relative; }
+.home-accent .accent-laptop img { display: block; width: 100%; height: auto; border: 0; }
+.home-accent .accent-filler { position: absolute; left: 0; right: 0; top: calc(35.9% + 4px); transform: translateY(-50%); margin: 0; text-align: center; font-family: 'Vidaloka', serif; font-size: 40px; line-height: 1; color: #000; }
+.home-accent .accent-story { flex: 0 1 600px; text-align: left; font-size: clamp(13px, 1.9vh, 16px); }
+
+.home-accent .contact-icons { display: flex; justify-content: center; gap: 36px; margin: 16px 0 0; }
+.home-accent .contact-icons a { color: #000; }
+.home-accent .contact-icons label { margin: 0; }
+.home-accent .contact-icons p { display: none; }
+.home-accent .contact-icons .icon { font-size: 40px; color: #000; cursor: pointer; }
+
+.home-accent .about-header { display: flex; align-items: center; gap: 20px; margin-bottom: 1.2em; }
+.home-accent .about-photo { width: 104px; height: 104px; flex: none; border-radius: 50%; object-fit: cover; border: 0; box-shadow: 8px 8px 0 #EFF885; }
+.home-accent .about-header h1 { margin: 0; font-size: 2em; line-height: 1.2; color: #245CE2; }
+.home-accent .about-header p { margin: 0.5em 0 0; }
+.home-accent .about-header strong { background: linear-gradient(transparent 55%, #EFF885 55%); }
+.home-accent .about p { font-size: 1em; line-height: 1.5; margin: 0 0 0.75em; }
+.home-accent h5 { text-align: center; font-size: 0.9em; margin: 1em 0 0.6em; }
+.home-accent .skills { display: grid; grid-template-rows: auto; grid-template-columns: repeat(4, 1fr); justify-items: center; gap: 10px; max-width: 360px; margin: 0 auto; }
+.home-accent .skills label { margin: 0; }
+.home-accent .skills p { display: none; }
+.home-accent .skills .icon { font-size: clamp(30px, 5vh, 46px); color: #000; }
+
+@media (max-width: 850px) {
+  .home-accent { flex-direction: column; gap: 28px; padding: 96px 24px 64px; }
+  .home-accent .accent-brand { flex: none; width: 100%; max-width: 260px; }
+  .home-accent .accent-filler { font-size: 28px; }
+  .home-accent .accent-story { flex: none; width: 100%; max-width: 600px; font-size: 16px; }
+  .home-accent .about-header { gap: 16px; }
+  .home-accent .about-photo { width: 88px; height: 88px; }
+  .home-accent .about-header h1 { font-size: 1.6em; }
+}
+
+/* Top nav on wide screens, side menu button on small ones */
+.home-accent .accent-nav { position: absolute; top: 40px; left: 0; right: 0; display: flex; justify-content: center; gap: 56px; font-family: 'Vidaloka', serif; font-size: 22px; }
+.home-accent .accent-nav a { position: relative; color: #000; text-decoration: none; padding: 4px 0; }
+/* Hugs the corner of the first letter, like the crown on the laptop */
+.home-accent .accent-crown { position: absolute; z-index: 1; left: -17px; top: -8px; width: 28px; height: 27px; background: url('../crown_yellow.PNG') -19.1px -1.2px / 140.8px auto no-repeat; opacity: 0; pointer-events: none; }
+.home-accent .accent-nav a:hover .accent-crown, .home-accent .accent-nav a:focus-visible .accent-crown { opacity: 1; }
+.home-accent .accent-nav a:hover span, .home-accent .accent-nav a:focus-visible span { border-bottom: 3px solid #245CE2; }
+body:has(.home-accent) .bm-burger-button { visibility: hidden; }
+
+@media (max-width: 850px) {
+  .home-accent .accent-nav { display: none; }
+  body:has(.home-accent) .bm-burger-button { visibility: visible; }
+}
+
+/* Easter egg hint: only where there's a mouse; touch screens get the bottom link */
+.home-accent .accent-hint { display: none; margin: 14px 0 0; text-align: center; font-size: 10px; font-style: italic; color: #555; }
+@media (hover: hover) { .home-accent .accent-hint { display: block; } }

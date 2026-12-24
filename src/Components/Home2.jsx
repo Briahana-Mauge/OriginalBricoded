@@ -7,6 +7,8 @@ import About from './About';
 import Skills from './Skills';
 // import { Img } from 'react-image'
 import ImageLoad from './ImageLoader';
+import CrownSwitch from './CrownSwitch';
+import TouchSwitch from './TouchSwitch';
 
 
 const Home2 = (props) => {
@@ -40,13 +42,20 @@ const Home2 = (props) => {
                                 <p>{filler}</p> </>)
                         }
                     </div>
-                    <ImageLoad src={emptyYellow} placeholder={emptyYellow} alt="testing" />
+                    <div className='crown-wrap'>
+                        <ImageLoad src={emptyYellow} placeholder={emptyYellow} alt="BriCoded" />
+                        <CrownSwitch label='Back to the new look' hint='new?' onClick={props.onSwitch} setFiller={setFiller} />
+                    </div>
                 </div>
 
                 <br />
                 <Contact className='home' setIsShown={setIsShown} isShown={isShown}
                     setFiller={setFiller} />
+                <p className='retro-note'>A throwback to my style from 2020, my newbie engineer days.</p>
+                <p className='retro-note retro-hint'>psst... click the crown to go back to the future</p>
             </div>
+
+            <TouchSwitch label='Back to the future' onClick={props.onSwitch} />
         </div>
     )
 }

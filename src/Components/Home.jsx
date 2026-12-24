@@ -9,7 +9,7 @@ import Skills from './Skills';
 const Home = () => {
     return (
         <div id='content'>
-            <img id='blackLogo' src={logoBlack} alt="logo in black" />
+            <img id='blackLogo' src={logoBlack} alt="BriCoded" />
 
             <div> 
                 {/* <h1>Hi, I'm Briahana!</h1>
