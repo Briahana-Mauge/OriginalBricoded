@@ -99,3 +99,12 @@ body {
 
 /* Center the icons in the side menu, however many there are */
 .bm-menu .contact-icons { left: 0; right: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80px; justify-content: center; }
+
+
+/* Keep links in the closed side menu out of keyboard and screen reader reach */
+.bm-menu-wrap[aria-hidden="true"] { visibility: hidden; transition-property: transform, visibility !important; }
+/* Show at once when opening, so the first link can take focus */
+.bm-menu-wrap[aria-hidden="false"] { transition-property: transform !important; }
+
+/* Home page: yellow chip behind the menu icon so it shows on blue and on yellow */
+body:has(.home-split) .bm-burger-button { box-shadow: 0 0 0 6px #EFF885; background: #EFF885; border-radius: 2px; }

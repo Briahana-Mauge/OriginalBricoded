@@ -1,0 +1,8 @@
+/* Sized as a share of the laptop image, so it stays on the crown at every width */
+.crown-wrap { position: relative; }
+.crown-switch {
+  position: absolute; left: 13%; top: 1%; width: 21%; height: 27%; z-index: 3;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+.crown-switch:focus { outline: none; }
+.crown-switch:focus-visible { outline: 2px dashed currentColor; }

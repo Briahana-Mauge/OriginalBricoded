@@ -16,16 +16,16 @@ const NavBar = (props) => {
         <header className={`nav2 ${props.links}`}>
 
           {/* <div className='new-nav'> */}
-          <Link to="/"><img className='crown' src={crownBlack} alt='small crown in B=black hovering over "home" button'></img><p>Home</p></Link> {' '}
-          <Link to="/Projects"><img className='crown' src={crownBlack} alt='small crown in black hovering over "projects" button'></img><p>Projects</p></Link>{' '}
-          <Link to="/days-of-code"><img className='crown' src={crownBlack} alt='small crown in black hovering over "days of code" button'></img><p>Days Of Code</p></Link>{' '}
+          <Link to="/" aria-label="Home"><img className='crown' src={crownBlack} alt=''></img><p>Home</p></Link> {' '}
+          <Link to="/Projects" aria-label="Projects"><img className='crown' src={crownBlack} alt=''></img><p>Projects</p></Link>{' '}
+          <Link to="/days-of-code" aria-label="Days of Code"><img className='crown' src={crownBlack} alt=''></img><p>Days Of Code</p></Link>{' '}
           {/* <Button /> */}
           {/* </div> */}
           
         </header>
 
         <div className='small_div'>
-         <img src={logoBlack} alt="logo in black" className='blackLogo' />
+         <img src={logoBlack} alt="BriCoded" className='blackLogo' />
          {/* <Contact className={`main ${props.contact}`} /> */}
 
         </div>
@@ -39,9 +39,9 @@ const NavBar = (props) => {
       <div className="nav">
         <header className='nav2 main-nav2'>
 
-          <Link to="/"><img className='crown' src={crownYellow} alt='small crown in yellow hovering over "home" button'></img><p>Home</p></Link> {' '}
-          <Link to="/Projects"><img className='crown' src={crownYellow} alt='small crown in yellow hovering over "projects" button'></img><p>Projects</p></Link>{' '}
-          <Link to="/days-of-code"><img className='crown' src={crownYellow} alt='small crown in yellow hovering over "days of code" button'></img><p>Days Of Code</p></Link>{' '}
+          <Link to="/" aria-label="Home"><img className='crown' src={crownYellow} alt=''></img><p>Home</p></Link> {' '}
+          <Link to="/Projects" aria-label="Projects"><img className='crown' src={crownYellow} alt=''></img><p>Projects</p></Link>{' '}
+          <Link to="/days-of-code" aria-label="Days of Code"><img className='crown' src={crownYellow} alt=''></img><p>Days Of Code</p></Link>{' '}
           {/* <Button /> */}
         </header>
 

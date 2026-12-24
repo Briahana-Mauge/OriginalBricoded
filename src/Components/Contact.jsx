@@ -14,6 +14,7 @@ const Contact = (props) => {
                 <a
                     target='_blank'
                     href='https://github.com/Briahana-Mauge'
+                    aria-label='GitHub'
                     className={`icon contact otherIcon ${props.className}`}
                     rel='noopener noreferrer'
                     title='GitHub'>
@@ -23,6 +24,7 @@ const Contact = (props) => {
                 <a
                     target='_blank'
                     href='https://www.linkedin.com/in/bmauge/'
+                    aria-label='LinkedIn'
                     className={`icon contact otherIcon ${props.className}`}
                     rel='noopener noreferrer'>
                     <label><FaLinkedinIn className={`icon contact sidebarIcon ${props.className}`} /><p>LinkedIn</p></label>
@@ -32,6 +34,7 @@ const Contact = (props) => {
                     <a
                         target='_blank'
                         href={RESUME_URL}
+                        aria-label='Resume'
                         className={`icon contact otherIcon ${props.className}`}
                         rel='noopener noreferrer'>
                         <label><AiOutlineFilePdf className={`icon contact otherIcon sidebarIcon ${props.className}`} /><p>Resume</p></label>
@@ -40,6 +43,7 @@ const Contact = (props) => {
 
                 <a
                     href='mailto:bricoded@gmail.com'
+                    aria-label='Email'
                     className={`icon contact otherIcon ${props.className}`}>
                     <label><AiOutlineMail className={`icon contact otherIcon sidebarIcon ${props.className}`} /><p>Email</p></label>
                 </a>
@@ -52,6 +56,7 @@ const Contact = (props) => {
                 <a
                     target='_blank'
                     href='https://github.com/Briahana-Mauge'
+                    aria-label='GitHub'
                     className={`icon contact ${props.className}`}
                     rel='noopener noreferrer'
                     title='GitHub'
@@ -63,6 +68,7 @@ const Contact = (props) => {
                 <a
                     target='_blank'
                     href='https://www.linkedin.com/in/bmauge/'
+                    aria-label='LinkedIn'
                     className={`icon contact ${props.className}`}
                     rel='noopener noreferrer'
                     onMouseEnter={() => { return (props.setIsShown('Linked In'), props.setFiller('LinkedIn')) }}
@@ -74,6 +80,7 @@ const Contact = (props) => {
                     <a
                         target='_blank'
                         href={RESUME_URL}
+                        aria-label='Resume'
                         className={`icon contact ${props.className}`}
                         rel='noopener noreferrer'
                         onMouseEnter={() => { return (props.setIsShown('Resume'), props.setFiller('Résumé')) }}
@@ -84,6 +91,7 @@ const Contact = (props) => {
 
                 <a
                     href='mailto:bricoded@gmail.com'
+                    aria-label='Email'
                     className={`icon contact ${props.className}`}
                     onMouseEnter={() => { return (props.setIsShown('Email'), props.setFiller('Email')) }}
                     onMouseLeave={() => { return (props.setIsShown(false), props.setFiller('')) }} >

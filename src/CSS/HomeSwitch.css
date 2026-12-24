@@ -1,0 +1,19 @@
+/* Text link that swaps the two home page looks. Only for touch screens (phones, tablets),
+   which can't hover over the crown to discover the easter egg. */
+.theme-switch {
+  display: none; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 2;
+  background: none; border: 0; padding: 6px 10px; cursor: pointer; white-space: nowrap;
+  font-family: 'Vidaloka', serif; font-size: 15px; color: #000; text-decoration: underline;
+}
+@media (hover: none) {
+  .theme-switch { display: block; }
+  .home-split { position: relative; }
+  /* Split screen on wide screens: sit at the bottom of the blue half */
+  @media (min-width: 851px) {
+    .home-split .theme-switch { left: 25%; color: #EFF885; }
+  }
+  /* Stacked on small screens: leave room under the content */
+  @media (max-width: 850px) {
+    .home-split { padding-bottom: 48px; }
+  }
+}
