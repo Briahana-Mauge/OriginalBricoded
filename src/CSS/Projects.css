@@ -1,132 +1,96 @@
-
-/* .nav{
-  padding: 35px;
-} */
-
-.projects{
-  display: grid;
-    grid-template-rows: 10% auto;
+/* Global image defaults that other pages have relied on */
+img{
+  width: 100%;
+  height: 100%;
+  border-style: inset;
+  border-color: transparent;
+  border-bottom: violet;
 }
-.cards{
-      /* display: flex;
-      flex-wrap: wrap;
-      margin-left: auto;
-      margin-right: auto;
-      width:100%; */
-      display: flex;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    justify-content: space-evenly;
-    row-gap: 10px; 
-    column-gap: 10px;
-  }
-  .card {
-    /* Add shadows to create the "card" effect */
-    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-    transition: 0.3s;
-    /* width: 30%; */
-    width: 450px;
-    height: 500px;
-    margin-top: auto;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 40px;
-  }
-  .card>img{
-    /* width: 100%;
-    height: 100%; */
-    /* width:300px; */
-    width: 100%;
-    height: 300px;
-    border-style: inset;
-    /* border-color: green; */
-    border-bottom-color: black;
-    border-left-style: none;
-    border-right-style: none;
-    border-top-style: none;
-  }
-  /* On mouse-over, add a deeper shadow */
-  .card:hover {
-    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
-  }
-  
-  /* Add some padding inside the card container */
-  .container {
-    padding: 2px 16px;
-  }
-  img{
-      width: 100%;
-      height: 100%;
-      border-style: inset;
-      border-color: transparent; 
-      border-bottom: violet;
-  }
-  
 
-  .btn{
-    color: black;
-    padding-left: 0px;
-  }
-  .btn:hover{
-    text-decoration: none;
-    padding-left: 0px;
-  }
-  button>a{
-    color: black;
-  }
-  .BackToTop-project{
-    color: #245CE2;
-  
+/* Projects page. Every rule below starts with .work so other pages are untouched. */
+.work { position: relative; min-height: 100vh; overflow: hidden; background: #fff; color: #000; font-family: 'Inter', sans-serif; text-align: left; }
+.work .work-accent { position: absolute; top: 0; pointer-events: none; }
+.work .work-accent-right { right: 0; width: 34%; height: 28px; background: #245CE2; }
+
+.work .work-nav { position: relative; display: flex; justify-content: center; gap: 56px; padding-top: 40px; font-family: 'Vidaloka', serif; font-size: 22px; }
+.work .work-nav a { position: relative; color: inherit; text-decoration: none; padding: 8px 0; }
+.work .work-nav a[aria-current] { border-bottom: 3px solid #245CE2; }
+.work .work-crown { position: absolute; left: -17px; top: -6px; width: 28px; height: 27px; background: url('../crown_yellow.PNG') -19.1px -1.2px / 140.8px auto no-repeat; opacity: 0; pointer-events: none; }
+.work .work-nav a:hover .work-crown, .work .work-nav a:focus-visible .work-crown, .work .work-nav a[aria-current] .work-crown { opacity: 1; }
+
+.work .work-body { max-width: 1120px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-direction: column; gap: 40px; }
+.work h1 { margin: 0; font-family: 'Vidaloka', serif; font-weight: 400; font-size: 56px; line-height: 1.2; color: #245CE2; }
+.work h2, .work p { margin: 0; }
+.work img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 0; }
+
+.work .work-featured { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.work .work-featured > img { flex: 3 1 420px; min-width: 0; width: 0; box-shadow: 14px 14px 0 #EFF885; }
+.work .work-featured-text { flex: 2 1 300px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.work .work-tag { background: #EFF885; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+.work .work-featured h2 { font-size: 36px; }
+.work .work-lead { font-size: 18px; line-height: 1.5; }
+.work .work-meta { font-size: 15px; color: #555; }
+
+.work .work-pair, .work .work-trio { display: grid; }
+.work .work-pair { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px; }
+.work .work-trio { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; }
+.work .work-card { display: flex; flex-direction: column; border: 2px solid #000; }
+.work .work-card-body { flex: 1; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 20px; }
+.work .work-card h2 { font-size: 24px; }
+.work .work-card p { font-size: 16px; }
+.work .work-trio .work-card-body { padding: 16px; }
+.work .work-trio h2 { font-size: 20px; }
+.work .work-trio p { font-size: 15px; }
+
+.work .work-buttons { display: flex; gap: 12px; }
+.work .work-card .work-buttons { margin-top: auto; }
+.work .work-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; font-weight: 600; text-decoration: none; }
+.work .work-btn:hover { text-decoration: underline; }
+.work .work-btn-solid { background: #245CE2; color: #fff; }
+.work .work-btn-outline { border: 2px solid #000; color: #000; }
+
+/* Scroll to top button: yellow circle with a blue arrow and ring, in both themes */
+.work .work-top { position: fixed; right: 20px; bottom: 20px; z-index: 5; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; border-radius: 50%; border: 2px solid #245CE2; background: #EFF885; color: #245CE2; box-shadow: 0 2px 10px rgba(0,0,0,0.3); cursor: pointer; }
+
+/* Retro look: blue and yellow */
+.work.work-retro { background: #EFF885; }
+.work.work-retro .work-nav { background: #245CE2; color: #EFF885; padding-bottom: 16px; }
+.work.work-retro .work-nav a[aria-current] { border-bottom-color: #EFF885; }
+.work.work-retro h1 { color: #000; }
+.work.work-retro .work-featured > img { box-shadow: 14px 14px 0 #245CE2; }
+.work.work-retro .work-tag { background: #245CE2; color: #EFF885; }
+.work.work-retro .work-meta { color: #000; }
+.work.work-retro .work-btn-solid { color: #EFF885; }
+.work.work-retro .work-card { border: 0; background: #245CE2; color: #EFF885; }
+.work.work-retro .work-card .work-btn-solid { background: #EFF885; color: #000; }
+.work.work-retro .work-card .work-btn-outline { border-color: #EFF885; color: #EFF885; }
+
+/* Small logo that links home */
+.work .work-logo { position: absolute; z-index: 2; top: 10px; left: 24px; width: 96px; }
+.work .work-logo img { aspect-ratio: auto; object-fit: contain; }
+
+/* Top nav on wide screens, side menu button on small ones */
+body:has(.work) .bm-burger-button { visibility: hidden; }
+@media (max-width: 850px) {
+  body:has(.work) .bm-burger-button { visibility: visible; }
+  .work .work-nav { display: none; }
+  .work .work-accent { display: none; }
+  .work .work-logo { left: auto; right: 16px; top: 14px; width: 84px; }
+  .work .work-body { padding: 100px 20px 72px; gap: 32px; }
+  .work h1 { font-size: 36px; }
+  /* More yellow on the white theme: the wide-screen accents are hidden here */
+  .work:not(.work-retro) h1 { align-self: flex-start; background: linear-gradient(transparent 62%, #EFF885 62%); }
+  .work:not(.work-retro) .work-featured, .work:not(.work-retro) .work-card { box-shadow: 8px 8px 0 #EFF885; }
+  /* The capstone becomes a card, like the other projects */
+  .work .work-featured { flex-direction: column; align-items: stretch; gap: 0; border: 2px solid #000; }
+  .work .work-featured > img { flex: none; width: 100%; box-shadow: none; }
+  .work .work-featured-text { flex: none; padding: 20px; gap: 12px; }
+  .work .work-featured h2 { font-size: 28px; }
+  .work .work-lead { font-size: 16px; }
+  .work.work-retro .work-featured { border: 0; background: #245CE2; color: #EFF885; }
+  .work.work-retro .work-featured > img { box-shadow: none; }
+  .work.work-retro .work-tag { background: #EFF885; color: #000; }
+  .work.work-retro .work-meta { color: #EFF885; }
+  .work.work-retro .work-featured .work-btn-solid { background: #EFF885; color: #000; }
+  .work.work-retro .work-featured .work-btn-outline { border-color: #EFF885; color: #EFF885; }
 }
-/* .link{
-  padding: 35px;
-}
-.page-link>a:hover{
-  color: black;  
-} 
-.page-link>a>p:hover{
-  border-bottom: 2px solid black;
-  padding-bottom: 8px;
-} */
-
-  @media only screen and (max-width: 1286px) {
-    /* .card { */
-        /* width: 350px; */
-        /* height:100%; */
-        /* background-color: yellow; */
-    /* } */
-    /* .cards{
-        justify-content: space-around;
-    } */
-  }
-  /* @media only screen and (max-width: 600px) {
-    .card {
-        width: 70%;
-        height:100%;
-        background-color: teal;
-    }
-  } */
-
-   @media only screen and (max-width: 450px) {
-    .projects{
-      display: grid;
-      grid-template-rows: 5% 95%;
-        
-    }
-    .card {
-      width: 70%;
-      /* height:70%; */
-      /* background-color: teal; */
-      margin-left: 10%;
-        margin-right: 10%;
-    }
-    .BackToTop-project {
-      position: relative;
-      left: 55px;
-  }
-   /* .cards {
-      /* overflow-x: hidden; */
-      /* margin-left: auto;
-      margin-right: auto; */
-    /* } */ 
-  }

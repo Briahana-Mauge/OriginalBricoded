@@ -1,196 +1,175 @@
-import React from 'react'
-import Pokemon from '../images/Pokemon.png';
-import Holding from '../images/holding.png';
-import Twitter from '../images/twitter.png';
-import Endeavor from '../images/endeavor.png';
-import BriFlix from '../images/BriFlix.png';
-import ColorClock from '../images/BrisColorClock.png'
+import React, { useState, useEffect } from 'react'
+import { FaArrowUp } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import Endeavor from '../images/projects/endeavor.jpg';
+import Pokemon from '../images/projects/pokemon.jpg';
+import ColorClock from '../images/projects/clock.jpg';
+import Holding from '../images/projects/holding.jpg';
+import BriFlix from '../images/projects/briflix.jpg';
+import Twitter from '../images/projects/twitter.jpg';
+import logoBlueYellow from '../logo_blue_yellow.png';
+import logoYellow from '../empty_yellow.PNG';
+import logoBlack from '../logoBlack.svg';
 import '../CSS/Projects.css';
-import NavBar2 from './NavBar2';
-import BackToTop from './BackToTop';
-import ImageLoad from './ImageLoader';
+import { readChoice } from './HomeSwitch';
 
+const featured = {
+    title: 'Endeavor',
+    img: Endeavor,
+    alt: 'Endeavor dashboard',
+    links: [
+        ['Demo', 'https://youtu.be/oaP1JNZTj6Q'],
+        ['Code', 'https://github.com/Briahana-Mauge/Endeavor'],
+    ],
+};
+
+const live = [
+    {
+        title: "Bri's PokéBattles",
+        img: Pokemon,
+        alt: 'Pokemon battle simulator screen',
+        text: 'Call up two fighters, hit Battle, and see who comes out on top. Then run it back, because a rematch can flip the winner.',
+        links: [
+            ['Live', 'https://bris-pokebattles.netlify.app/'],
+            ['Code', 'https://github.com/Briahana-Mauge/Pokemon-Simulator'],
+        ],
+    },
+    {
+        title: "Bri's Color Clock",
+        img: ColorClock,
+        alt: "Bri's Color Clock showing the time on a green screen",
+        text: 'What color is it right now? Watch the time of day paint the screen, shifting shade by shade as the clock ticks.',
+        links: [
+            ['Live', 'https://briscolorclock.netlify.app/'],
+            ['Code', 'https://github.com/Briahana-Mauge/Bris-Color-Clock'],
+        ],
+    },
+];
+
+const more = [
+    {
+        title: 'holDING',
+        img: Holding,
+        alt: 'holDING group page with posts',
+        text: 'A full-stack social network made of micro social networks that intersect at the users, for the users.',
+        links: [['Code', 'https://github.com/Briahana-Mauge/holDING']],
+    },
+    {
+        title: 'BriFlix',
+        img: BriFlix,
+        alt: 'BriFlix list of shows',
+        text: "A TV show watchlist for binge-watchers. Add what you're watching, see who else is hooked, and trade comments.",
+        links: [['Code', 'https://github.com/Briahana-Mauge/BriFlix']],
+    },
+    {
+        title: 'Twitter Clone',
+        img: Twitter,
+        alt: 'Twitter clone home page',
+        text: "Twitter's 2019 homepage, rebuilt with just HTML and CSS and made to fit different screen sizes.",
+        links: [
+            ['Live', 'https://briahana-mauge.github.io/Twitter-Clone/'],
+            ['Code', 'https://github.com/Briahana-Mauge/Twitter-Clone'],
+        ],
+    },
+];
+
+const Buttons = ({ title, links }) => (
+    <div className='work-buttons'>
+        {links.map(([label, url]) => (
+            <a
+                key={label}
+                className={label === 'Code' ? 'work-btn work-btn-outline' : 'work-btn work-btn-solid'}
+                href={url}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label={`${label}: ${title}`}
+            >{label}</a>
+        ))}
+    </div>
+);
+
+const Card = ({ project }) => (
+    <div className='work-card'>
+        <img src={project.img} alt={project.alt} />
+        <div className='work-card-body'>
+            <h2>{project.title}</h2>
+            <p>{project.text}</p>
+            <Buttons title={project.title} links={project.links} />
+        </div>
+    </div>
+);
+
+// Round button that appears once you scroll down
+const ScrollUp = () => {
+    const [show, setShow] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setShow(window.pageYOffset > 100);
+        onScroll();
+        window.addEventListener('scroll', onScroll);
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
+    if (!show) return null;
+    return (
+        <button
+            type='button'
+            className='work-top'
+            aria-label='Back to top'
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        ><FaArrowUp aria-hidden='true' /></button>
+    );
+};
 
 const Projects = () => {
+    // Follows the look chosen with the home page switch
+    const retro = readChoice();
+
     return (
-        <div className='projects'>
-            <NavBar2 contact='other-pages' links='link page-link' />
+        <div className={retro ? 'work work-retro' : 'work'}>
+            {!retro && <div className='work-accent work-accent-right' aria-hidden='true' />}
 
-            <div className='cards'>
-                <div className="card">
-                    {/* <img src={Endeavor} alt="ScreenShot of Endeavor project" /> */}
-                    <ImageLoad src={Endeavor} placeholder={Endeavor} alt="ScreenShot of Endeavor project" />
+            {/* Retro: yellow on the blue bar, black on the yellow phone background */}
+            <Link to='/' className='work-logo' aria-label='BriCoded home'>
+                <picture>
+                    {retro && <source media='(max-width: 850px)' srcSet={logoBlack} />}
+                    <img src={retro ? logoYellow : logoBlueYellow} alt='' />
+                </picture>
+            </Link>
 
-                    <div class="container">
-                        <h4><b>Endeavor</b></h4>
-                        <button><a
-                            target='_blank'
-                            href='https://endeavor-app.herokuapp.com/login'
-                            className='btn'
-                            rel='noopener noreferrer'
-                        >Live</a></button>
-                        <button><a
-                            target='_blank'
-                            href='https://youtu.be/oaP1JNZTj6Q'
-                            className='btn'
-                            rel='noopener noreferrer'
-                        >Demo</a></button>
-                        <button><a
-                            target='_blank'
-                            href='https://github.com/Briahana-Mauge/Endeavor'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Github</a></button>
-                        <p>
-                            A volunteer management full-stack app.
-                        </p>
+            {/* Wide screens only; smaller screens use the side menu */}
+            <nav className='work-nav'>
+                {[['/', 'Home'], ['/projects', 'Projects'], ['/days-of-code', 'Days of Code']].map(([path, name]) => (
+                    <Link key={path} to={path} aria-current={path === '/projects' ? 'page' : undefined}>
+                        <i className='work-crown' aria-hidden='true' />
+                        <span>{name}</span>
+                    </Link>
+                ))}
+            </nav>
+
+            <div className='work-body'>
+                <h1>My bootcamp builds</h1>
+
+                <div className='work-featured'>
+                    <img src={featured.img} alt={featured.alt} />
+                    <div className='work-featured-text'>
+                        <span className='work-tag'>CAPSTONE PROJECT</span>
+                        <h2>{featured.title}</h2>
+                        <p className='work-lead'>A full-stack volunteer management app that helps an organization stay engaged with its community of industry volunteers.</p>
+                        <p className='work-meta'>Built with a team of three. Presented June 2020.<br />React, Node.js, Express, PostgreSQL, AWS S3, Chart.js, SendGrid, Google Calendar</p>
+                        <Buttons title={featured.title} links={featured.links} />
                     </div>
                 </div>
-                <br></br>
 
-                <div class="card">
-                    <img src={Holding} alt="Screenshot of holDING project" />
-                    <div class="container">
-                        <h4><b>holDING</b></h4>
-                        <button disabled>Live</button>
-                        <button><a
-                            target='_blank'
-                            href='https://github.com/Briahana-Mauge/holDING'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Github</a></button>
-
-                        <p>
-                            A social network consisting of micro social networks.
-                        </p>
-                    </div>
+                <div className='work-pair'>
+                    {live.map(project => <Card key={project.title} project={project} />)}
                 </div>
-                <br></br>
-
-                <div class="card">
-                    <img src={ColorClock} alt="Screenshot of Bri's Color Clock project" />
-                    <div class="container">
-                        <h4><b>Bri's Color Clock</b></h4>
-                        <button><a
-                            target='_blank'
-                            href='https://briscolorclock.netlify.app/'
-                            className='btn'
-                            rel='noopener noreferrer'>Live</a></button>
-                        <button><a
-                            target='_blank'
-                            href='https://github.com/Briahana-Mauge/Bris-Color-Clock'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Github</a></button>
-
-                        <p>
-                        See the time of the day in terms of color.
-                        </p>
-                    </div>
-                </div>
-                <br></br>
-                
-                <div class="card">
-                    <img src={BriFlix} alt="Screenshot of BriFlix project" />
-                    <div class="container">
-                        <h4><b>BriFlix</b></h4>
-                        <button disabled>Live</button>
-                        <button><a
-                            target='_blank'
-                            href='https://github.com/Briahana-Mauge/BriFlix'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Github</a></button>
-
-                        <p>
-                            Track and comment on your favorite TV shows and movies.
-                        </p>
-                    </div>
-                </div>
-                <br></br>
-
-                {/* <div class="card">
-                    <img src={Pokemon} alt="Avatar" />
-                    <div class="container">
-                        <h4><b>Ethic Attire</b></h4>
-                        <button>Live</button>
-                        <button>Github</button>
-                        <p>Architect & Engineer</p>
-                    </div>
-                </div>
-                <br></br> */}
-
-                {/* <div class="card">
-                    <img src={BrisViews} alt="Avatar" />
-                    <div class="container">
-                        <h4><b>Bri's Views</b></h4>
-                        <button><a
-                            target='_blank'
-                            href='http://bris-views.herokuapp.com/'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Live</a></button>
-
-                        <button><a
-                            target='_blank'
-                            href='https://github.com/Briahana-Mauge/YouTube-Clone'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Github</a></button>
-
-
-                        <p>A simple cloned YouTube application.</p>
-                    </div>
-                </div> */}
-                <br></br>
-
-                <div class="card">
-                    <img src={Pokemon} alt="Screenshot of Pokémon project" />
-                    <div class="container">
-                        <h4><b>Bri's PokéBattles</b></h4>
-                        <button><a
-                            target='_blank'
-                            href='https://bris-pokebattles.netlify.app/'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Live</a></button>
-
-                        <button><a
-                            target='_blank'
-                            href='https://github.com/Briahana-Mauge/Pokemon-Simulator'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Github</a></button>
-
-                        <p>An app that simulates Pokemon battles.</p>
-                    </div>
-                </div>
-                <br></br>
-
-
-                <div class="card">
-                    <img src={Twitter} alt="ScreenShot of Twitter Project" />
-                    <div class="container">
-                        <h4><b>Twitter Clone</b></h4>
-                        <button><a
-                            target='_blank'
-                            href='https://briahana-mauge.github.io/Twitter-Clone/'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Live</a></button>
-                        <button><a
-                            target='_blank'
-                            href='https://github.com/Briahana-Mauge/Twitter-Clone'
-                            className='btn'
-                            rel='noopener noreferrer'>
-                            Github</a></button>
-
-                        <p>A recreation the homepage of Twitter.</p>
-                    </div>
+                <div className='work-trio'>
+                    {more.map(project => <Card key={project.title} project={project} />)}
                 </div>
             </div>
-            <BackToTop page={'project'} />
-        </div >
+            <ScrollUp />
+        </div>
     )
 }
 
