@@ -53,7 +53,7 @@ label>p{
 }
 .main-nav2>a:hover{
     /* text-decoration: underline; */
-    color: #EFF885;  
+    color: #FAF351;  
     font-family: 'Vidaloka', serif;
 } 
 
@@ -66,7 +66,7 @@ label>p{
 .contact{
   font-size: 35px;
   padding-left: 0px;
-  color: #EFF885;
+  color: #FAF351;
   font-family: 'Vidaloka', serif;
   margin-left: 0px;
 }
@@ -136,7 +136,7 @@ justify-items: center;
   color: black;
 }
 .main:hover{
-  color: #245CE2;
+  color: #1229C0;
 }
 .main:hover p{
   text-decoration: underline;
@@ -172,7 +172,7 @@ justify-items: center;
   display: inline-block;
 }
 .main-nav2>a>p:hover{
-  border-bottom: 2px solid #EFF885;
+  border-bottom: 2px solid #FAF351;
   padding-bottom: 8px;
 }
 
@@ -206,7 +206,7 @@ justify-items: center;
 }
 /* .new-nav>a:hover{
     text-decoration: underline;
-    color: #EFF885;
+    color: #FAF351;
 } */
 /* 
 .link{

@@ -7,7 +7,7 @@ import ColorClock from '../images/projects/clock.jpg';
 import Holding from '../images/projects/holding.jpg';
 import BriFlix from '../images/projects/briflix.jpg';
 import Twitter from '../images/projects/twitter.jpg';
-import logoBlueYellow from '../logo_blue_yellow.png';
+import logoBlueYellow from '../logo_home.png';
 import logoYellow from '../empty_yellow.PNG';
 import logoBlack from '../logoBlack.svg';
 import '../CSS/Projects.css';
@@ -128,6 +128,7 @@ const Projects = () => {
     return (
         <div className={retro ? 'work work-retro' : 'work'}>
             {!retro && <div className='work-accent work-accent-right' aria-hidden='true' />}
+            {!retro && <div className='work-accent-bottom' aria-hidden='true' />}
 
             {/* Retro: yellow on the blue bar, black on the yellow phone background */}
             <Link to='/' className='work-logo' aria-label='BriCoded home'>

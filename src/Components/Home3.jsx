@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom';
 import '../CSS/Home3.css';
-import logo from '../logo_blue_yellow.png';
+import logo from '../logo_home.png';
 import About from './About';
 import Contact from './Contact';
 import Skills from './Skills';
@@ -21,6 +21,12 @@ const Home3 = ({ onSwitch }) => {
         <div className='accent accent-top-right' aria-hidden='true' />
         <div className='accent accent-bottom-left' aria-hidden='true' />
         <div className='accent accent-bottom-right' aria-hidden='true' />
+        <div className='accent accent-side accent-side-left' aria-hidden='true'>
+            <i className='shape-line' /><i className='shape-navy' /><i className='shape-light' /><i className='shape-yellow' />
+        </div>
+        <div className='accent accent-side accent-side-right' aria-hidden='true'>
+            <i className='shape-line' /><i className='shape-navy' /><i className='shape-light' /><i className='shape-yellow' />
+        </div>
 
         {/* Wide screens only; smaller screens use the side menu */}
         <nav className='accent-nav'>

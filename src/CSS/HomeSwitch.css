@@ -10,7 +10,7 @@
   .home-split { position: relative; }
   /* Split screen on wide screens: sit at the bottom of the blue half */
   @media (min-width: 851px) {
-    .home-split .theme-switch { left: 25%; color: #EFF885; }
+    .home-split .theme-switch { left: 25%; color: #FAF351; }
   }
   /* Stacked on small screens: leave room under the content */
   @media (max-width: 850px) {

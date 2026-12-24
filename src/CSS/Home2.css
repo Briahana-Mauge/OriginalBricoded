@@ -1,19 +1,20 @@
 /*
-  Color options (blue / yellow). G is in use.
+  Color options (blue / yellow). H is in use.
   A (original):  #215DE9 / #EDF778
   F:             #235DE5 / #EEF77E
-  G (current):   #245CE2 / #EFF885
+  G (previous):  #245CE2 / #EFF885
+  H (current):   #1229C0 / #FAF351
   E:             #265CDE / #F0F88B
   To switch: replace the blue and yellow in the CSS files, and recolor
-  src/empty_yellow.PNG and src/crown_yellow.PNG to the matching yellow.
+  src/empty_yellow.PNG and src/crown_home.png to the matching yellow.
 */
 @import url('https://fonts.googleapis.com/css2?family=Vidaloka&display=swap');
 
 html, body{
     /* height: 100%; */
     margin: 0;
-    /* background-color: #EFF885; */
-    /* background-color: #EFF885;  */
+    /* background-color: #FAF351; */
+    /* background-color: #FAF351;  */
     
 }
 .contact-icons{
@@ -42,7 +43,7 @@ html, body{
   }
 .filler{
     position: absolute;
-    color: #EFF885;
+    color: #FAF351;
     font-family: 'Vidaloka', serif;
     top: 33%;
     width: 62%;
@@ -88,7 +89,7 @@ html, body{
     position: absolute;
     width: 50%;
     right: 0;
-    background-color: #EFF885;
+    background-color: #FAF351;
 }
 #info{
     display:relative;
@@ -102,7 +103,7 @@ html, body{
     display: flex;
     justify-content: center;
     align-items: center; 
-    background-color: #245CE2;
+    background-color: #1229C0;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -130,7 +131,7 @@ h1{
 #blue_text{
    max-width: 440px;
    padding: 16px;
-   color: #EFF885;  
+   color: #FAF351;  
 }
 .heading{
     font-size: 20px;
@@ -149,7 +150,7 @@ a{
 }
 .home:hover p{
     text-decoration: underline;
-    color: #EFF885;
+    color: #FAF351;
     visibility: visible;
     font-size: 1rem;
 }
@@ -332,7 +333,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -403,7 +404,7 @@ a{
   }
   .filler {
     /* position: re; */
-    color: #EFF885;
+    color: #FAF351;
     font-family: 'Vidaloka', serif;
     /* top: 30%; */
     top: 22%;
@@ -421,7 +422,7 @@ a{
 @media only screen and (max-width: 765px){
     .filler {
         position: relative;
-        color: #EFF885;
+        color: #FAF351;
         font-family: 'Vidaloka', serif;
         top: 32%;
         width: 50%;
@@ -441,12 +442,12 @@ a{
         position: absolute;
         /* min-height: 50vh; */
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
     }
     #white_text{
         position: relative;
         margin-top: 70%;
-        background-color: #EFF885;
+        background-color: #FAF351;
      }
     #left{
         position: absolute;
@@ -456,7 +457,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -471,7 +472,7 @@ a{
       }
     .filler {
         position: relative;
-        color: #EFF885;
+        color: #FAF351;
         font-family: 'Vidaloka', serif;
         top: 32%;
         width: 50%;
@@ -489,11 +490,11 @@ a{
         /* min-height: 500vh; */
         /* height: 150%; */
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
     }
     #white_text{
         position: relative;
-        background-color: #EFF885;
+        background-color: #FAF351;
         /* top: 45px; */
         margin-top: 60%;
         
@@ -506,7 +507,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -521,7 +522,7 @@ a{
       }
     .filler {
         position: relative;
-        color: #EFF885;
+        color: #FAF351;
         font-family: 'Vidaloka', serif;
         top: 32%;
         width: 50%;
@@ -545,12 +546,12 @@ a{
         position: absolute;
         min-height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
     }
     #white_text{
         position: relative;
         /* margin-top: 78%; */
-        background-color: #EFF885;
+        background-color: #FAF351;
         top: 45px;
     margin-top: 70%;
         
@@ -563,7 +564,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -578,7 +579,7 @@ a{
       }
     .filler {
         position: relative;
-        color: #EFF885;
+        color: #FAF351;
         font-family: 'Vidaloka', serif;
         top: 30%;
         width: 45%;
@@ -596,12 +597,12 @@ a{
             /* min-height: 50vh; */
             min-height: 120vh;
             width: 100%;
-            background-color: #EFF885;
+            background-color: #FAF351;
         }
         #white_text{
             position: relative;
             margin-top: 65%;
-            background-color: #EFF885;
+            background-color: #FAF351;
          }
         #left{
             position: absolute;
@@ -611,7 +612,7 @@ a{
         #blue_text{
             position: relative;
                 margin-top: -10%;
-                color: #EFF885;
+                color: #FAF351;
         }
         .switch {
             margin-top: 0vh;
@@ -628,7 +629,7 @@ a{
     @media only screen and (max-width: 557px) and (max-height: 500px){
         #right{
             display: block;
-            background-color: #EFF885;
+            background-color: #FAF351;
             position: absolute;
             margin-top: 264px;  
         }
@@ -662,7 +663,7 @@ a{
           }
           .filler {
             position: absolute;
-            color: #EFF885;
+            color: #FAF351;
             font-family: 'Vidaloka', serif;
             top: 30%;
             width: 50%;
@@ -690,12 +691,12 @@ a{
         position: absolute;
         height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
     }
     #white_text{
         position: relative;
         margin-top: 75%;
-        background-color: #EFF885;
+        background-color: #FAF351;
      }
     #left{
         position: absolute;
@@ -705,7 +706,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -720,7 +721,7 @@ a{
       }
     .filler {
         position: absolute;
-        color: #EFF885;
+        color: #FAF351;
         font-family: 'Vidaloka', serif;
         top: 30%;
         width: 50%;
@@ -750,12 +751,12 @@ a{
         position: absolute;
         min-height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
     }
     #white_text{
         position: relative;
         margin-top: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
      }
     #left{
         position: absolute;
@@ -765,7 +766,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -773,7 +774,7 @@ a{
     }
     .filler {
         position: absolute;
-        color: #EFF885;
+        color: #FAF351;
         font-family: 'Vidaloka', serif;
         top: 30%;
         width: 50%;
@@ -801,12 +802,12 @@ a{
         position: absolute;
         min-height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
     }
     #white_text{
         position: relative;
         margin-top: 81%;
-        background-color: #EFF885;
+        background-color: #FAF351;
      }
     #left{
         position: absolute;
@@ -816,7 +817,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -830,13 +831,13 @@ a{
         position: absolute;
         min-height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
         overflow: auto;
     }
     #white_text{
         position: relative;
         margin-top: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
         
      }
     #left{
@@ -847,7 +848,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -861,14 +862,14 @@ a{
         position: absolute;
         min-height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
         overflow: auto;
     }
     
     #white_text{
         position: relative;
         margin-top: 68%;
-        background-color: #EFF885;
+        background-color: #FAF351;
         
      }
     #left{
@@ -879,7 +880,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -892,13 +893,13 @@ a{
         position: absolute;
         min-height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
         overflow: auto;
     }
     #white_text{
         position: relative;
         margin-top: 67%;
-        background-color: #EFF885;
+        background-color: #FAF351;
         
      }
     #left{
@@ -909,7 +910,7 @@ a{
     #blue_text{
         position: relative;
             margin-top: 0px;
-            color: #EFF885;
+            color: #FAF351;
     }
     .switch {
         margin-top: 0vh;
@@ -922,13 +923,13 @@ a{
         /* position: absolute;
         min-height: 50vh;
         width: 100%;
-        background-color: #EFF885;
+        background-color: #FAF351;
         overflow: auto; */
         position: absolute;
         /* height: 50vh; */
         /* min-height: 0vh; */
         width: 100%;
-        /* background-color: #EFF885; */
+        /* background-color: #FAF351; */
         /* overflow: auto; */
         bottom: 0; 
     }
@@ -937,7 +938,7 @@ a{
         min-height: 50vh;
         width: 100%;
         overflow: inherit;
-      background-color: #EFF885; 
+      background-color: #FAF351; 
     }
     #white_box {
         /* padding: 16px; */
@@ -958,7 +959,7 @@ a{
         min-width: 100vw;
         position: absolute;
         
-        /* background-color: #EFF885; */
+        /* background-color: #FAF351; */
      }
      #info{
         position: relative;
@@ -970,7 +971,7 @@ a{
 }
 
 /* Home layout: lets the panels grow with the text. Overrides the rules above. */
-.home-split { display: flex; flex-direction: row-reverse; min-height: 100vh; background-color: #EFF885; }
+.home-split { display: flex; flex-direction: row-reverse; min-height: 100vh; background-color: #FAF351; }
 .home-split #right, .home-split #left { width: 50%; margin: 0; }
 .home-split #right { position: static; height: auto; min-height: 100vh; align-items: center; }
 .home-split #info, .home-split #white_box, .home-split #white_text {
@@ -995,8 +996,8 @@ a{
 .home-split #white_text .skills { max-width: 400px; margin: 0 auto; }
 
 /* Keep the split colors running the full height of the page, however long it gets. */
-.home-split { display: flex; background: linear-gradient(to right, #245CE2 50%, #EFF885 50%); }
-@media only screen and (max-width: 850px) { .home-split { background: #EFF885; } }
+.home-split { display: flex; background: linear-gradient(to right, #1229C0 50%, #FAF351 50%); }
+@media only screen and (max-width: 850px) { .home-split { background: #FAF351; } }
 
 /* Center the words inside the laptop screen */
 .home-split #blue_text { position: relative; box-sizing: border-box; width: 100%; max-width: 472px; margin: 0; }
@@ -1046,7 +1047,10 @@ a{
 }
 
 /* Note explaining the retro theme, under the contact icons */
-.home-split .retro-note { max-width: 320px; margin: 20px auto 0; padding: 0 16px; text-align: center; font-size: 10px; font-style: italic; color: #EFF885; }
+.home-split .retro-note { max-width: 320px; margin: 20px auto 0; padding: 0 16px; text-align: center; font-size: 10px; font-style: italic; color: #FAF351; }
 /* The crown hint is for mice only; touch screens have the bottom link */
 .home-split .retro-hint { display: none; margin-top: 10px; }
 @media (hover: hover) { .home-split .retro-hint { display: block; } }
+
+/* Yellow menu text: black is hard to read on the darker blue */
+.home-split .main-nav2 a, .home-split .main-nav2 a p { color: #FAF351; }

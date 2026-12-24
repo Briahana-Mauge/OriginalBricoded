@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import posts from './daysPosts';
 import { readChoice } from './HomeSwitch';
 import { ScrollUp } from './Projects';
-import logoBlueYellow from '../logo_blue_yellow.png';
+import logoBlueYellow from '../logo_home.png';
 import logoYellow from '../empty_yellow.PNG';
-import crown from '../crown_yellow.PNG';
+import crown from '../crown_home.png';
 import '../CSS/Thread.css';
 import '../CSS/Days.css';
 
@@ -157,6 +157,7 @@ const Thread = () => {
     return (
         <div className={retro ? 'days days-retro' : 'days'}>
             {!retro && <div className='days-accent' aria-hidden='true' />}
+            {!retro && <div className='days-accent-bottom' aria-hidden='true' />}
 
             <Link to='/' className='days-logo' aria-label='BriCoded home'>
                 <img src={retro ? logoYellow : logoBlueYellow} alt='' />
