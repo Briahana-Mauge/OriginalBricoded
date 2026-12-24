@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { FaArrowUp } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import Endeavor from '../images/projects/endeavor.jpg';
-import Pokemon from '../images/projects/pokemon.jpg';
+import Pokemon from '../images/projects/pokemon-v1.1.0.jpg';
 import ColorClock from '../images/projects/clock.jpg';
 import Holding from '../images/projects/holding.jpg';
 import BriFlix from '../images/projects/briflix.jpg';
