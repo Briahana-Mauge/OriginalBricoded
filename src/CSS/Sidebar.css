@@ -98,6 +98,8 @@ body {
 }
 
 /* Center the icons in the side menu, however many there are */
+/* margin-top keeps the icons below the page links; an old home page rule pulled them up over "Days of Code" */
+.bm-menu .contact-icons { margin-top: 24px; }
 .bm-menu .contact-icons { left: 0; right: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80px; justify-content: center; }
 
 
