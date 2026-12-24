@@ -70,6 +70,18 @@ const Video = ({ src, poster, alt }) => {
 };
 
 const Media = ({ media }) => {
+    if (media.type === 'youtube') {
+        return (
+            <iframe
+                className='days-youtube'
+                src={`https://www.youtube-nocookie.com/embed/${media.id}`}
+                title={media.alt}
+                loading='lazy'
+                allow='encrypted-media; picture-in-picture; fullscreen'
+                allowFullScreen
+            />
+        );
+    }
     if (media.type === 'gif') return <Gif src={media.src} alt={media.alt} />;
     if (media.type === 'video') return <Video {...media} />;
     return <img className={media.tall ? 'days-photo days-photo-tall' : 'days-photo'} src={media.src} alt={media.alt} />;
@@ -84,7 +96,7 @@ const Post = ({ post }) => {
         <div className='days-post-body'>
             <div><b>Briahana</b> <span className='days-muted'>@BriCoded · {prettyDate(post.date)}</span></div>
             <p>{post.text}</p>
-            <p className='days-tags'>{post.tags}</p>
+            {post.tags && <p className='days-tags'>{post.tags}</p>}
             {post.after && <p>{post.after}</p>}
             {post.media && <Media media={post.media} />}
             {post.link && (
@@ -104,8 +116,9 @@ const Post = ({ post }) => {
             {open && post.comments.map((comment, i) => (
                 <div className={comment.person ? `days-comment days-person-${comment.person}` : 'days-comment'} key={i}>
                     {comment.hidden
-                        ? <span className='days-redacted'><span className='days-hidden-text'>Name hidden</span></span>
-                        : <b>Briahana</b>}
+                        ? <span className='days-redacted'><span className='days-hidden-text'>Name hidden, person {comment.person}</span></span>
+                        : <b>{comment.name || 'Briahana'}</b>}
+                    {comment.from && <span className='days-muted'> on {comment.from}</span>}
                     {comment.quoted && <span className='days-muted'> quoted this</span>}
                     {comment.date && <span className='days-muted'> · {comment.date}</span>}
                     {comment.text && <p>{comment.text}</p>}

@@ -1,6 +1,8 @@
 // The Days of Code posts. Add a new one anywhere in the list: the page sorts by date.
 // `hidden: true` on a comment blacks out the name, so don't type other people's names here.
-// Give each different commenter on a post their own `person` number (1 to 3) to color their bar.
+// Use `name` only for someone who is meant to be shown, and `from` for where it was said.
+// `person` colors the bar. It belongs to one commenter across all posts: reuse their number
+// when they come back. 1 to 10 are taken, so add a color in Days.css for anyone new.
 import day26 from '../images/days/day26.jpg';
 import day61 from '../images/days/day61.mp4';
 import day61Poster from '../images/days/day61-poster.jpg';
@@ -72,9 +74,9 @@ const posts = [
         reposts: 3,
         likes: 9,
         comments: [
-            { hidden: true, person: 1, date: 'Aug 24, 2019', text: 'How do you want the img tags to change?' },
+            { hidden: true, person: 4, date: 'Aug 24, 2019', text: 'How do you want the img tags to change?' },
             { date: 'Aug 24, 2019', text: 'Change mighve been the wrong word. But I have 6 IMG tags w/ different pics. I am trying to swap them out each time a user guesses an incorrect letter' },
-            { hidden: true, person: 2, date: 'Aug 24, 2019', text: 'Depends on the images but you can just change the image tags display properties or opacity with JS based on the number of wrong answers as an index' },
+            { hidden: true, person: 5, date: 'Aug 24, 2019', text: 'Depends on the images but you can just change the image tags display properties or opacity with JS based on the number of wrong answers as an index' },
         ],
     },
     {
@@ -86,9 +88,9 @@ const posts = [
         likes: 18,
         comments: [
             { date: 'Aug 29, 2019', text: 'Hmmmmm?🤔🤔', image: { src: day66Comment, alt: 'Two identical Twitter browser tabs circled in purple, captioned: Which is real, which is fake?' } },
-            { hidden: true, person: 1, date: 'Feb 22, 2020', text: 'Probably the second is fake.' },
+            { hidden: true, person: 6, date: 'Feb 22, 2020', text: 'Probably the second is fake.' },
             { date: 'Feb 22, 2020', text: 'Nope' },
-            { hidden: true, person: 1, date: 'Feb 22, 2020', text: 'Really? Lol. Though you may use the first one as a reference and the second would be the localhost. Anyways I tried lol' },
+            { hidden: true, person: 6, date: 'Feb 22, 2020', text: 'Really? Lol. Though you may use the first one as a reference and the second would be the localhost. Anyways I tried lol' },
         ],
     },
     {
@@ -105,7 +107,7 @@ const posts = [
         tags: '#Pokemon #womenintech #100DaysOfCode #javascript',
         media: { type: 'video', src: day88, poster: day88Poster, alt: 'Video of the Pokemon simulator showing two fighters and their moves' },
         comments: [
-            { hidden: true, person: 1, date: 'Sep 20, 2019', gif: { src: 'https://gifdb.com/images/branded/high/napoleon-dynamite-jon-heder-sweet-reaction-aowkcwgp827ihwei.gif', alt: 'GIF of a young man with curly hair and glasses saying "Sweet!"' } },
+            { hidden: true, person: 7, date: 'Sep 20, 2019', gif: { src: 'https://gifdb.com/images/branded/high/napoleon-dynamite-jon-heder-sweet-reaction-aowkcwgp827ihwei.gif', alt: 'GIF of a young man with curly hair and glasses saying "Sweet!"' } },
         ],
         reposts: 2,
         likes: 4,
@@ -125,7 +127,7 @@ const posts = [
         media: { type: 'video', src: day43, poster: day43Poster, alt: 'Video of my hangman game running in the terminal: one round won and one lost' },
         likes: 6,
         comments: [
-            { hidden: true, person: 1, date: 'Aug 6, 2019', text: 'Great work! Keep it up! 😁🥳' },
+            { hidden: true, person: 3, date: 'Aug 6, 2019', text: 'Great work! Keep it up! 😁🥳' },
             { date: 'Aug 7, 2019', text: 'Thanks!!' },
         ],
     },
@@ -189,7 +191,7 @@ const posts = [
         reposts: 2,
         likes: 4,
         comments: [
-            { hidden: true, person: 1, date: 'Nov 20, 2019', text: 'You are the freaking coolest 🙏🏽' },
+            { hidden: true, person: 8, date: 'Nov 20, 2019', text: 'You are the freaking coolest 🙏🏽' },
         ],
     },
     {
@@ -213,8 +215,14 @@ const posts = [
         reposts: 6,
         likes: 7,
         comments: [
-            { hidden: true, person: 1, date: 'Dec 3, 2019', text: "You're going to get it" },
+            { hidden: true, person: 9, date: 'Dec 3, 2019', text: "You're going to get it" },
         ],
+    },
+    {
+        date: '2019-12-03',
+        text: 'Day 162, the run-through: practicing our demo for holDING, the app behind that 36-hour scramble. 💪🏽',
+        tags: '',
+        media: { type: 'youtube', id: 'HQ6RMCGjiiA', alt: 'Video of my team rehearsing our holDING demo' },
     },
     {
         date: '2019-12-04',
@@ -224,9 +232,19 @@ const posts = [
         reposts: 2,
         likes: 6,
         comments: [
-            { hidden: true, person: 1, date: 'Dec 4, 2019', gif: { src: 'https://media1.tenor.com/m/ADXz69h33x8AAAAd/kelly-rowland-brush-it-off.gif', alt: 'GIF of Kelly Rowland brushing it off', source: 'Tenor', sourceUrl: 'https://tenor.com/view/kelly-rowland-brush-it-off-whatever-bye-shoo-gif-5575822' } },
+            { hidden: true, person: 10, date: 'Dec 4, 2019', gif: { src: 'https://media1.tenor.com/m/ADXz69h33x8AAAAd/kelly-rowland-brush-it-off.gif', alt: 'GIF of Kelly Rowland brushing it off', source: 'Tenor', sourceUrl: 'https://tenor.com/view/kelly-rowland-brush-it-off-whatever-bye-shoo-gif-5575822' } },
             { date: 'Dec 4, 2019', text: "I'm gonna tell them to pick you next lol" },
-            { hidden: true, person: 1, date: 'Dec 4, 2019', text: 'Oh nahhhh' },
+            { hidden: true, person: 10, date: 'Dec 4, 2019', text: 'Oh nahhhh' },
+        ],
+    },
+    {
+        date: '2019-12-04',
+        text: 'Day 163, the video: me at the whiteboard, not ready, doing it anyway. 😅',
+        tags: '',
+        media: { type: 'youtube', id: '3md2-o1BgoE', alt: 'Video of me at the whiteboard modeling a whiteboarding interview in front of my class' },
+        comments: [
+            { name: 'Sasha Friedenberg', from: 'Slack', date: 'Dec 4, 2019', text: 'Hey I just wanted to say that you did a phenomenal job. You should be super proud!' },
+            { from: 'Slack', date: 'Dec 5, 2019', text: "Good morning and thank you! I'm usually nervous for whiteboarding interviews but I was extra nervous since in was in front of an audience.  That being said, I'm glad I stuck with it and pushed through." },
         ],
     },
     {
