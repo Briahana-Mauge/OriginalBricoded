@@ -24,6 +24,7 @@
 .days h1 { font-family: 'Vidaloka', serif; font-weight: 400; font-size: 44px; line-height: 1.15; color: #1229C0; }
 .days h1 span { background: linear-gradient(transparent 62%, #FAF351 62%); }
 .days .days-years { font-size: 14px; color: #555; }
+.days p.days-tagline { font-size: 17px; font-weight: 600; line-height: 1.45; }
 .days .days-note { font-size: 13px; line-height: 1.5; color: #555; }
 .days .days-more, .days .days-sort.days-sort-top { display: none; }
 
@@ -53,6 +54,7 @@
 .days .days-comment { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #F3F5FA; font-size: 14px; }
 .days .days-post-body .days-comment p { margin-top: 4px; font-size: 14px; }
 .days .days-comment-image { width: 220px; margin-top: 8px; border-radius: 12px; }
+.days .days-comment-image.days-comment-image-wide { width: 100%; max-width: 420px; }
 .days .days-redacted { display: inline-block; width: 70px; height: 14px; vertical-align: middle; border-radius: 3px; background: #373a47; }
 .days .days-hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .days .days-text-button { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 14px 'Inter', sans-serif; color: #1229C0; text-decoration: underline; }
@@ -120,3 +122,18 @@ body:has(.days) .bm-burger-button { visibility: hidden; }
 .days .days-post-body .days-gif .days-gif-alt { margin: 8px 0; padding: 14px 16px; border: 2px dashed #888; border-radius: 12px; font-size: 14px; color: #000; }
 .days .days-project-link { color: #1229C0; font-weight: 600; text-decoration: underline; }
 .days .days-youtube { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 10px; border: 0; border-radius: 12px; background: #000; }
+.days .days-quote { display: block; margin-top: 12px; padding: 12px 14px; border: 1.5px solid #c9ced8; border-radius: 12px; color: #000; font-size: 14px; text-decoration: none; }
+.days .days-quote:hover, .days .days-quote:focus-visible { border-color: #1229C0; color: #000; text-decoration: none; }
+.days .days-quote-text { display: block; margin-top: 4px; line-height: 1.5; white-space: pre-wrap; }
+.days.days .days-person-11 .days-redacted { background: #4D6B00; color: #4D6B00; }
+.days .days-photos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 12px; }
+.days .days-photos img { flex: 1 1 220px; min-width: 0; width: 0; border-radius: 12px; }
+.days .days-poll { margin-top: 12px; }
+.days .days-poll-option { position: relative; z-index: 0; display: flex; justify-content: space-between; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f1f3f6; color: #111; overflow: hidden; }
+.days .days-poll-track { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; left: 0; }
+.days .days-poll-track span { display: block; height: 100%; background: #d5dae3; }
+.days .days-poll-winner { font-weight: 700; }
+.days .days-poll-winner .days-poll-track span { background: #1229C0; }
+.days .days-poll-winner .days-poll-label { color: #fff; }
+.days .days-poll p.days-poll-total { margin: 8px 0 0; font-size: 13px; opacity: 0.75; }
+.days .days-photos img.days-photos-wide { flex-basis: 100%; width: 100%; }
