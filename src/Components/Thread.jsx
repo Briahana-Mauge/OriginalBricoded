@@ -137,9 +137,9 @@ const Post = ({ post }) => {
             <p>{post.text}</p>
             {post.tags && <p className='days-tags'>{post.tags}</p>}
             {post.poll && <Poll poll={post.poll} />}
-                {post.quotes && <Quote id={post.quotes} />}
             {post.after && <p>{post.after}</p>}
             {post.media && <Media media={post.media} />}
+            {post.quotes && <Quote id={post.quotes} />}
             {post.link && (
                 <p><a className='days-project-link' href={post.link.url} target='_blank' rel='noopener noreferrer'>{post.link.label}</a></p>
             )}
