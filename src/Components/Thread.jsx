@@ -33,14 +33,14 @@ const reducedMotion = () =>
     !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // A GIF can't be paused, so visitors can hide it instead
-const Gif = ({ src, alt }) => {
+const Gif = ({ src, alt, source = 'GIFDB', sourceUrl = 'https://gifdb.com' }) => {
     const [show, setShow] = useState(() => !reducedMotion());
     return (
         <div className='days-gif'>
             {show ? <img src={src} alt={alt} /> : <p className='days-gif-alt'>{alt}</p>}
             <div>
                 <button type='button' className='days-text-button' onClick={() => setShow(!show)}>{show ? 'Hide GIF' : 'Show GIF'}</button>
-                <a href='https://gifdb.com' target='_blank' rel='noopener noreferrer'>via GIFDB</a>
+                <a href={sourceUrl} target='_blank' rel='noopener noreferrer'>via {source}</a>
             </div>
         </div>
     );
@@ -52,25 +52,26 @@ const Video = ({ src, poster, alt }) => {
         const video = ref.current;
         // Browsers only autoplay muted video, and React 16 doesn't reliably set `muted`
         video.muted = true;
-        if (!reducedMotion()) {
+        if (reducedMotion()) return undefined;
+        const play = () => {
             const playing = video.play();
             if (playing) playing.catch(() => {});
-        }
+        };
+        if (!window.IntersectionObserver) return undefined;
+        // Play only the videos that are on screen
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) play();
+            else video.pause();
+        }, { threshold: 0.5 });
+        observer.observe(video);
+        return () => observer.disconnect();
     }, []);
-    return <video ref={ref} src={src} poster={poster} aria-label={alt} controls loop playsInline />;
+    return <video ref={ref} src={src} poster={poster} aria-label={alt} controls loop playsInline preload='none' />;
 };
 
 const Media = ({ media }) => {
     if (media.type === 'gif') return <Gif src={media.src} alt={media.alt} />;
     if (media.type === 'video') return <Video {...media} />;
-    if (media.type === 'link') {
-        return (
-            <a className='days-link-card' href={media.url} target='_blank' rel='noopener noreferrer'>
-                <img src={media.src} alt={media.alt} />
-                <span>{media.label}</span>
-            </a>
-        );
-    }
     return <img className={media.tall ? 'days-photo days-photo-tall' : 'days-photo'} src={media.src} alt={media.alt} />;
 };
 
@@ -86,6 +87,9 @@ const Post = ({ post }) => {
             <p className='days-tags'>{post.tags}</p>
             {post.after && <p>{post.after}</p>}
             {post.media && <Media media={post.media} />}
+            {post.link && (
+                <p><a className='days-project-link' href={post.link.url} target='_blank' rel='noopener noreferrer'>{post.link.label}</a></p>
+            )}
             {(total > 0 || post.likes || post.reposts) && (
                 <div className='days-counts days-muted'>
                     {total > 0 && (
@@ -102,6 +106,7 @@ const Post = ({ post }) => {
                     {comment.hidden
                         ? <span className='days-redacted'><span className='days-hidden-text'>Name hidden</span></span>
                         : <b>Briahana</b>}
+                    {comment.quoted && <span className='days-muted'> quoted this</span>}
                     {comment.date && <span className='days-muted'> · {comment.date}</span>}
                     {comment.text && <p>{comment.text}</p>}
                     {comment.image && <img className='days-comment-image' src={comment.image.src} alt={comment.image.alt} />}
@@ -132,8 +137,9 @@ const Thread = () => {
         setNewestFirst(newest);
     };
 
-    const sorted = [...posts].sort((a, b) =>
-        newestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+    // Reversing the whole list also flips posts that share a date
+    const sorted = [...posts].sort((a, b) => a.date.localeCompare(b.date));
+    if (newestFirst) sorted.reverse();
 
     return (
         <div className={retro ? 'days days-retro' : 'days'}>
@@ -168,7 +174,7 @@ const Thread = () => {
                     <p className='days-banner'>Day 1 was June 25, 2019. Today makes {dayNumber().toLocaleString('en-US')} days that I've been in the world of tech, so #100DaysOfCode was a lowball. 🤣</p>
                     <SortSwitch className='days-sort-top' newestFirst={newestFirst} onChange={sort} />
                     <ol>
-                        {sorted.map(post => <Post key={post.date} post={post} />)}
+                        {sorted.map(post => <Post key={post.date + post.text} post={post} />)}
                     </ol>
                 </main>
             </div>

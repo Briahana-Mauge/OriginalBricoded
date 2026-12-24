@@ -44,9 +44,6 @@
 .days .days-gif img { width: 100%; max-width: 420px; border-radius: 12px; }
 .days .days-gif div { display: flex; align-items: center; gap: 16px; font-size: 13px; }
 .days .days-gif a { color: #245CE2; }
-.days .days-link-card { display: block; margin-top: 12px; border: 1px solid #ccc; border-radius: 12px; overflow: hidden; text-decoration: none; }
-.days .days-link-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-.days .days-link-card span { display: block; padding: 10px 14px; font-size: 14px; font-weight: 600; color: #245CE2; }
 .days .days-counts { display: flex; gap: 40px; margin-top: 12px; font-size: 14px; }
 .days .days-comment { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #F3F5FA; font-size: 14px; }
 .days .days-post-body .days-comment p { margin-top: 4px; font-size: 14px; }
@@ -108,3 +105,4 @@ body:has(.days) .bm-burger-button { visibility: hidden; }
   body:has(.days-retro) .bm-burger-button { background: #245CE2; box-shadow: 0 0 0 7px #245CE2; border-radius: 2px; }
 }
 .days .days-post-body .days-gif .days-gif-alt { margin: 8px 0; padding: 14px 16px; border: 2px dashed #888; border-radius: 12px; font-size: 14px; color: #000; }
+.days .days-project-link { color: #245CE2; font-weight: 600; text-decoration: underline; }
