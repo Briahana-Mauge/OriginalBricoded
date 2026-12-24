@@ -22,10 +22,10 @@ const Home3 = ({ onSwitch }) => {
         <div className='accent accent-bottom-left' aria-hidden='true' />
         <div className='accent accent-bottom-right' aria-hidden='true' />
         <div className='accent accent-side accent-side-left' aria-hidden='true'>
-            <i className='shape-line' /><i className='shape-navy' /><i className='shape-light' /><i className='shape-yellow' />
+            <i className='shape-line' /><i className='shape-navy' /><i className='shape-light' /><i className='shape-yellow' /><i className='shape-line-yellow' />
         </div>
         <div className='accent accent-side accent-side-right' aria-hidden='true'>
-            <i className='shape-line' /><i className='shape-navy' /><i className='shape-light' /><i className='shape-yellow' />
+            <i className='shape-line' /><i className='shape-navy' /><i className='shape-light' /><i className='shape-yellow' /><i className='shape-line-yellow' />
         </div>
 
         {/* Wide screens only; smaller screens use the side menu */}

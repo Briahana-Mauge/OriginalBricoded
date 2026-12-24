@@ -22,6 +22,7 @@
 .home-accent .shape-navy { top: calc(371 * var(--u)); width: calc(94 * var(--u)); height: calc(181 * var(--u)); background: #1229C0; }
 .home-accent .shape-light { top: calc(48 * var(--u)); width: calc(124 * var(--u)); height: calc(196 * var(--u)); background: #4894F5; }
 .home-accent .shape-yellow { top: calc(202 * var(--u)); width: calc(83 * var(--u)); height: calc(196 * var(--u)); background: #FAF351; }
+.home-accent .shape-line-yellow { box-sizing: border-box; left: calc(60 * var(--u)) !important; top: calc(18 * var(--u)); width: calc(215 * var(--u)); height: calc(245 * var(--u)); border: 6px solid #FAF351; }
 
 /* Less room beside the text: keep the corner bars only */
 @media (max-width: 1199px) {
