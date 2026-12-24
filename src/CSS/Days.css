@@ -137,3 +137,4 @@ body:has(.days) .bm-burger-button { visibility: hidden; }
 .days .days-poll-winner .days-poll-label { color: #fff; }
 .days .days-poll p.days-poll-total { margin: 8px 0 0; font-size: 13px; opacity: 0.75; }
 .days .days-photos img.days-photos-wide { flex-basis: 100%; width: 100%; }
+.days .days-post:not(:last-child) .days-post-body { padding-bottom: 22px; border-bottom: 1px solid #d5dae3; }
