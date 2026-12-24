@@ -3,7 +3,7 @@ import { FaArrowUp } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import Endeavor from '../images/projects/endeavor.jpg';
 import Pokemon from '../images/projects/pokemon-v1.1.0.jpg';
-import ColorClock from '../images/projects/clock.jpg';
+import ColorClock from '../images/projects/clock-v1.1.0.jpg';
 import Holding from '../images/projects/holding.jpg';
 import BriFlix from '../images/projects/briflix.jpg';
 import Twitter from '../images/projects/twitter.jpg';
@@ -37,7 +37,7 @@ const live = [
     {
         title: "Bri's Color Clock",
         img: ColorClock,
-        alt: "Bri's Color Clock showing the time on a green screen",
+        alt: "Bri's Color Clock showing 1:07:58 PM on a bright purple screen",
         text: 'What color is it right now? Watch the time of day paint the screen, shifting shade by shade as the clock ticks.',
         links: [
             ['Live', 'https://briscolorclock.netlify.app/'],
