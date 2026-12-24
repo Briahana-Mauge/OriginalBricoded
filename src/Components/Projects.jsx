@@ -100,7 +100,7 @@ const Card = ({ project }) => (
 );
 
 // Round button that appears once you scroll down
-const ScrollUp = () => {
+export const ScrollUp = () => {
     const [show, setShow] = useState(false);
 
     useEffect(() => {
