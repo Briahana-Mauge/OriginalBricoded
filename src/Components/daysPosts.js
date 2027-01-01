@@ -1,7 +1,22 @@
 // The Days of Code posts. Add a new one anywhere in the list: the page sorts by date.
 // `hidden: true` on a comment blacks out the name, so don't type other people's names here.
-// Give each different commenter on a post their own `person` number (1 to 3) to color their bar.
+// Use `name` only for someone who is meant to be shown, and `from` for where it was said.
+// `person` colors the bar. It belongs to one commenter across all posts: reuse their number
+// when they come back. 1 to 10 are taken, so add a color in Days.css for anyone new.
 import day26 from '../images/days/day26.jpg';
+import day212 from '../images/days/day212.mp4';
+import day212Poster from '../images/days/day212-poster.jpg';
+import day220 from '../images/days/day220.jpg';
+import day239 from '../images/days/day239.jpg';
+import day257 from '../images/days/day257.mp4';
+import day257Poster from '../images/days/day257-poster.jpg';
+import day276 from '../images/days/day276.jpg';
+import day246a from '../images/days/day246-1.jpg';
+import day246b from '../images/days/day246-2.jpg';
+import day246c from '../images/days/day246-3.jpg';
+import day210 from '../images/days/day210.mp4';
+import day210Poster from '../images/days/day210-poster.jpg';
+import day208Quote from '../images/days/day208-quote.jpg';
 import day61 from '../images/days/day61.mp4';
 import day61Poster from '../images/days/day61-poster.jpg';
 import day66 from '../images/days/day66.jpg';
@@ -72,9 +87,9 @@ const posts = [
         reposts: 3,
         likes: 9,
         comments: [
-            { hidden: true, person: 1, date: 'Aug 24, 2019', text: 'How do you want the img tags to change?' },
+            { hidden: true, person: 4, date: 'Aug 24, 2019', text: 'How do you want the img tags to change?' },
             { date: 'Aug 24, 2019', text: 'Change mighve been the wrong word. But I have 6 IMG tags w/ different pics. I am trying to swap them out each time a user guesses an incorrect letter' },
-            { hidden: true, person: 2, date: 'Aug 24, 2019', text: 'Depends on the images but you can just change the image tags display properties or opacity with JS based on the number of wrong answers as an index' },
+            { hidden: true, person: 5, date: 'Aug 24, 2019', text: 'Depends on the images but you can just change the image tags display properties or opacity with JS based on the number of wrong answers as an index' },
         ],
     },
     {
@@ -86,9 +101,9 @@ const posts = [
         likes: 18,
         comments: [
             { date: 'Aug 29, 2019', text: 'Hmmmmm?🤔🤔', image: { src: day66Comment, alt: 'Two identical Twitter browser tabs circled in purple, captioned: Which is real, which is fake?' } },
-            { hidden: true, person: 1, date: 'Feb 22, 2020', text: 'Probably the second is fake.' },
+            { hidden: true, person: 6, date: 'Feb 22, 2020', text: 'Probably the second is fake.' },
             { date: 'Feb 22, 2020', text: 'Nope' },
-            { hidden: true, person: 1, date: 'Feb 22, 2020', text: 'Really? Lol. Though you may use the first one as a reference and the second would be the localhost. Anyways I tried lol' },
+            { hidden: true, person: 6, date: 'Feb 22, 2020', text: 'Really? Lol. Though you may use the first one as a reference and the second would be the localhost. Anyways I tried lol' },
         ],
     },
     {
@@ -105,7 +120,7 @@ const posts = [
         tags: '#Pokemon #womenintech #100DaysOfCode #javascript',
         media: { type: 'video', src: day88, poster: day88Poster, alt: 'Video of the Pokemon simulator showing two fighters and their moves' },
         comments: [
-            { hidden: true, person: 1, date: 'Sep 20, 2019', gif: { src: 'https://gifdb.com/images/branded/high/napoleon-dynamite-jon-heder-sweet-reaction-aowkcwgp827ihwei.gif', alt: 'GIF of a young man with curly hair and glasses saying "Sweet!"' } },
+            { hidden: true, person: 7, date: 'Sep 20, 2019', gif: { src: 'https://gifdb.com/images/branded/high/napoleon-dynamite-jon-heder-sweet-reaction-aowkcwgp827ihwei.gif', alt: 'GIF of a young man with curly hair and glasses saying "Sweet!"' } },
         ],
         reposts: 2,
         likes: 4,
@@ -125,7 +140,7 @@ const posts = [
         media: { type: 'video', src: day43, poster: day43Poster, alt: 'Video of my hangman game running in the terminal: one round won and one lost' },
         likes: 6,
         comments: [
-            { hidden: true, person: 1, date: 'Aug 6, 2019', text: 'Great work! Keep it up! 😁🥳' },
+            { hidden: true, person: 3, date: 'Aug 6, 2019', text: 'Great work! Keep it up! 😁🥳' },
             { date: 'Aug 7, 2019', text: 'Thanks!!' },
         ],
     },
@@ -189,7 +204,7 @@ const posts = [
         reposts: 2,
         likes: 4,
         comments: [
-            { hidden: true, person: 1, date: 'Nov 20, 2019', text: 'You are the freaking coolest 🙏🏽' },
+            { hidden: true, person: 8, date: 'Nov 20, 2019', text: 'You are the freaking coolest 🙏🏽' },
         ],
     },
     {
@@ -213,8 +228,14 @@ const posts = [
         reposts: 6,
         likes: 7,
         comments: [
-            { hidden: true, person: 1, date: 'Dec 3, 2019', text: "You're going to get it" },
+            { hidden: true, person: 9, date: 'Dec 3, 2019', text: "You're going to get it" },
         ],
+    },
+    {
+        date: '2019-12-03',
+        text: 'Day 162, the run-through: practicing our demo for holDING, the app behind that 36-hour scramble. 💪🏽',
+        tags: '',
+        media: { type: 'youtube', id: 'HQ6RMCGjiiA', alt: 'Video of my team rehearsing our holDING demo' },
     },
     {
         date: '2019-12-04',
@@ -224,9 +245,19 @@ const posts = [
         reposts: 2,
         likes: 6,
         comments: [
-            { hidden: true, person: 1, date: 'Dec 4, 2019', gif: { src: 'https://media1.tenor.com/m/ADXz69h33x8AAAAd/kelly-rowland-brush-it-off.gif', alt: 'GIF of Kelly Rowland brushing it off', source: 'Tenor', sourceUrl: 'https://tenor.com/view/kelly-rowland-brush-it-off-whatever-bye-shoo-gif-5575822' } },
+            { hidden: true, person: 10, date: 'Dec 4, 2019', gif: { src: 'https://media1.tenor.com/m/ADXz69h33x8AAAAd/kelly-rowland-brush-it-off.gif', alt: 'GIF of Kelly Rowland brushing it off', source: 'Tenor', sourceUrl: 'https://tenor.com/view/kelly-rowland-brush-it-off-whatever-bye-shoo-gif-5575822' } },
             { date: 'Dec 4, 2019', text: "I'm gonna tell them to pick you next lol" },
-            { hidden: true, person: 1, date: 'Dec 4, 2019', text: 'Oh nahhhh' },
+            { hidden: true, person: 10, date: 'Dec 4, 2019', text: 'Oh nahhhh' },
+        ],
+    },
+    {
+        date: '2019-12-04',
+        text: 'Day 163, the video: me at the whiteboard, not ready, doing it anyway. 😅',
+        tags: '',
+        media: { type: 'youtube', id: '3md2-o1BgoE', alt: 'Video of me at the whiteboard modeling a whiteboarding interview in front of my class' },
+        comments: [
+            { name: 'Sasha Friedenberg', from: 'Slack', date: 'Dec 4, 2019', text: 'Hey I just wanted to say that you did a phenomenal job. You should be super proud!' },
+            { from: 'Slack', date: 'Dec 5, 2019', text: "Good morning and thank you! I'm usually nervous for whiteboarding interviews but I was extra nervous since in was in front of an audience.  That being said, I'm glad I stuck with it and pushed through." },
         ],
     },
     {
@@ -287,10 +318,211 @@ const posts = [
     },
     {
         date: '2020-01-15',
+        id: 'day-205',
         text: "Day 205: Applied for my first internship opportunity. It was scary yet exciting to push that 'submit your application’ button",
         tags: '#301DaysOfCode #WebDevelopment #SoftwareEngineer #internship #Fullstack #PERN',
         reposts: 1,
         likes: 4,
+    },
+    {
+        date: '2020-01-18',
+        text: "Day 208: Presentation day for our 2nd group projects built in 1.5 weeks. My team worked hard on 'Shutter', an image-based social media site! Looking forward to implementing all desired features.",
+        tags: '#301DaysOfCode #Masonry #React #Express #CSS #FullStack #Accessibility #Responsive',
+        reposts: 2,
+        likes: 3,
+        comments: [
+            { quoted: true, date: 'Jan 18, 2020', text: 'Team Shutter', image: { src: day208Quote, wide: true, alt: 'Four teammates smiling behind a monitor that shows the Shutter sign in page' } },
+        ],
+    },
+    {
+        date: '2020-01-20',
+        id: 'day-210',
+        text: 'Day 210: Applied for my 2nd summer internship opportunity today🤞🏽. I had my REACT assessment yesterday. No styling (ran out of time) but it’s functional! About to do test corrections so it’s styled properly.',
+        tags: '#301DaysOfCode #React #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        media: { type: 'video', src: day210, poster: day210Poster, alt: 'Video of my YouTube clone: searching for music videos, playing one and leaving a comment' },
+        reposts: 1,
+        likes: 4,
+    },
+    {
+        date: '2020-01-22',
+        text: 'Day 212: Starting to work on my portfolio 💪🏽',
+        tags: '#301DaysOfCode #React #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        media: { type: 'video', src: day212, poster: day212Poster, alt: 'Video clicking through the pages of my first portfolio site' },
+        likes: 5,
+    },
+    {
+        date: '2020-01-24',
+        text: 'Day 214: Remember that internship I applied to from day 205... I made it to the coding challenge round 🙌🏽.',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineer #internship #Fullstack #PERN',
+        likes: 5,
+    },
+    {
+        date: '2020-01-25',
+        text: 'Day 215: learned react hooks...idk how to feel 🤔 lol\n\nAlso had a mock whiteboard interview(nailed it💪🏽) as practice for my interview for that 2nd internship from day 210!',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineer #internship #Fullstack #PERN #ReactHooks',
+        comments: [
+            { hidden: true, person: 2, date: 'Jan 25, 2020', text: 'Goat' },
+            { date: 'Jan 25, 2020', text: 'It’s too early for all that' },
+            { hidden: true, person: 2, date: 'Jan 25, 2020', text: 'No\n\nNo it\'s not' },
+            { date: 'Jan 25, 2020', text: 'I gotta get a job first' },
+            { hidden: true, person: 2, date: 'Jan 25, 2020', text: 'Take mine' },
+            { date: 'Jan 25, 2020', text: 'Hook me up' },
+            { hidden: true, person: 2, date: 'Jan 25, 2020', text: 'Lemme know' },
+            { date: 'Jan 25, 2020', text: 'Letting you know now lol' },
+        ],
+        reposts: 5,
+        likes: 3,
+    },
+    {
+        date: '2020-01-27',
+        text: 'Day 217: site visit at Justworks was successful today. Got feedback for whiteboarding (successful) & BIQ (good). I also found out I made it 2 round 2 of that 2nd internship from day 205',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineer #internship #Fullstack #PERN #ReactHooks',
+        likes: 3,
+    },
+    {
+        date: '2020-01-30',
+        text: 'Day 220: applied for my 3rd summer internship...the coding challenge for this was definitely a rough one but I did best I could',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineer #internship #Fullstack #PERN',
+        reposts: 2,
+        likes: 4,
+    },
+    {
+        date: '2020-01-30',
+        text: 'Day 220 (continued): had a great site visit today at Beeswax and learned a lot from their engineers',
+        tags: '#SoftwareEngineering #301DaysOfCode',
+        media: { type: 'image', src: day220, alt: 'A selfie of me smiling in front of a lit Beeswax sign', tall: true },
+        likes: 3,
+    },
+    {
+        date: '2020-02-04',
+        text: 'Day 224: I converted my YouTube clone app to be a full stack app complete with user authentication (learned this weekend). I also deployed my first web app so stay tuned for that link!',
+        tags: '#301DaysOfCode #100DaysOfCode #React #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        quotes: 'day-210',
+        reposts: 5,
+        likes: 3,
+    },
+    {
+        date: '2020-02-13',
+        text: 'Day 233: Got my first rejection after applying to my very first tech internship! Cheers to new experiences 🥂',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        // shows the post with this id in a box under the text
+        quotes: 'day-205',
+        reposts: 2,
+        likes: 6,
+    },
+    {
+        date: '2020-02-14',
+        text: 'Day 234: Got my second rejection for that 2nd internship I applied to. No sweat though, best believe I\'ll keep pushing through 💪🏽!',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        quotes: 'day-210',
+        reposts: 5,
+        likes: 7,
+        comments: [
+            { hidden: true, person: 6, date: 'Feb 14, 2020', text: 'Just keep it up! You\'ll make it one day!' },
+        ],
+    },
+    {
+        date: '2020-02-18',
+        id: 'day-238',
+        text: 'Day 238: finished the last part of my comprehensive technical exam: whiteboarding.\n\nI aced it💪🏽 !\nVocalized my thoughts but need tips on interacting with interviewer',
+        tags: '#301DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode #WhiteBoarding',
+        reposts: 2,
+        likes: 5,
+    },
+    {
+        date: '2020-02-19',
+        text: 'Day 239: The grades are in ☺️',
+        tags: '#301DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode #WhiteBoarding',
+        quotes: 'day-238',
+        media: { type: 'image', src: day239, alt: 'My whiteboarding grades: Exceptional in all four areas. The comments say I understood the problem and asked useful questions, wrote out my steps before solving, reached an optimal solution that handles edge cases, and clearly explained my thinking and the time and space complexity' },
+        reposts: 2,
+        likes: 4,
+    },
+    {
+        date: '2020-02-22',
+        text: 'Day 242: My first hackathon has commenced with the theme of #Sustainability in #Fashion sparked by #nyfw2020. I\'m nervous yet excited to see what my team will come up with!',
+        tags: '#301DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        reposts: 1,
+        likes: 3,
+    },
+    {
+        date: '2020-02-27',
+        text: 'Day 246: Working on my hackathon project, EthicAttire (theme: #Sustainability in #Fashion), with my group at Uber has been a great experience',
+        tags: '#301DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode #hackathon',
+        media: { type: 'images', items: [
+            { src: day246a, alt: 'A selfie of me smiling in front of the Uber welcome sign' },
+            { src: day246b, alt: 'Me and three group members smiling in front of an Uber backdrop' },
+            { src: day246c, alt: 'Portraits of me and my four teammates side by side', wide: true },
+        ] },
+        reposts: 4,
+        likes: 8,
+    },
+    {
+        date: '2020-03-07',
+        text: 'Day 255: Bought my first domain today. Name was narrowed down & chosen with the help of my friends.',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        reposts: 3,
+        likes: 4,
+    },
+    {
+        date: '2020-03-09',
+        text: 'Day 257: This code challenge I\'m doing is beating me up!😪😪 I\'m still pushing through tho 💪🏽. Determined to win this fight',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode #HackerRank #Javascript',
+        media: { type: 'gif', src: 'https://media1.tenor.com/m/RkRp_JYTtlEAAAAC/its-on-ice-cube.gif', alt: 'GIF of Ice Cube: it\'s on', source: 'Tenor', sourceUrl: 'https://tenor.com/view/its-on-ice-cube-gif-11461389' },
+        reposts: 4,
+        likes: 3,
+    },
+    {
+        date: '2020-03-09',
+        text: 'Day 257 (continued): Won round 1 of that fight. Round 2 up next',
+        media: { type: 'video', src: day257, poster: day257Poster, alt: 'Scrolling through a coding challenge results page where every test case passes', tall: true },
+        likes: 3,
+    },
+    {
+        date: '2020-03-14',
+        text: 'Day 262: Guess who lost her portfolio website tryna host it on github pages......this girl! Gotta redo the whole thing over again. 🙃. I was making progress too. Smh',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        comments: [
+            { hidden: true, person: 11, date: 'Mar 19, 2020', text: 'Power on sis! Never give up, the second time will be easier and can improve on it as you go!!' },
+        ],
+        reposts: 9,
+        likes: 7,
+    },
+    {
+        date: '2020-03-15',
+        text: 'Day 263: Making a poll for the logo of my portfolio site. What should it be?',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        poll: { votes: 10, options: [ { label: 'Bri Coded', percent: 20 }, { label: 'BriCoded', percent: 80 } ] },
+        likes: 4,
+    },
+    {
+        date: '2020-03-28',
+        text: 'Day 276: Finally created my personal logo.',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        media: { type: 'image', src: day276, alt: 'My BriCoded logo: a laptop wearing a crown, with www. on the screen, in yellow on blue' },
+        reposts: 2,
+        likes: 9,
+    },
+    {
+        date: '2020-04-09',
+        text: 'Day 288: Currently at a workshop about applied cryptography with live coding! Thanks Pursuit for having this 👍🏽.',
+        tags: '#301DaysOfCode #100DaysOfCode #SoftwareEngineering #WebDevelopment #cryptography #HashFunctions',
+        reposts: 1,
+        likes: 4,
+    },
+    {
+        date: '2020-04-29',
+        text: 'Day 308: I missed the day 301😭. I was so busy working on my capstone project, I didn\'t realize!! I did #100DaysOfCode 3x now 🙌🏽👏🏽🎉. I\'m going to keep going for a full year💪🏽',
+        tags: '#301DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode',
+        reposts: 4,
+        likes: 6,
+    },
+    {
+        date: '2020-04-29',
+        text: 'Day 308 continued: I applied to my first FAANG company!',
+        tags: '#301DaysOfCode #100DaysOfCode #WebDevelopment #SoftwareEngineering #BlackTechTwitter #CodeNewbie #WomenWhoCode #FAANG',
+        reposts: 8,
+        likes: 1,
     },
 ];
 

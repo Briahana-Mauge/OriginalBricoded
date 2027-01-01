@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { FaArrowUp } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import BriListens from '../images/projects/brilistens-collection.jpg';
 import Endeavor from '../images/projects/endeavor.jpg';
 import Pokemon from '../images/projects/pokemon-v1.1.0.jpg';
 import ColorClock from '../images/projects/clock-v1.1.0.jpg';
 import Holding from '../images/projects/holding.jpg';
 import BriFlix from '../images/projects/briflix.jpg';
 import Twitter from '../images/projects/twitter.jpg';
-import logoBlueYellow from '../logo_blue_yellow.png';
+import logoBlueYellow from '../logo_home.png';
 import logoYellow from '../empty_yellow.PNG';
 import logoBlack from '../logoBlack.svg';
 import '../CSS/Projects.css';
@@ -20,6 +21,16 @@ const featured = {
     links: [
         ['Demo', 'https://youtu.be/oaP1JNZTj6Q'],
         ['Code', 'https://github.com/Briahana-Mauge/Endeavor'],
+    ],
+};
+
+const newest = {
+    title: 'BriListens',
+    img: BriListens,
+    alt: 'The BriListens collection page, with album covers in CD cases and a search box and filters above them',
+    links: [
+        ['Visit the site', 'https://brilistens.bricoded.com'],
+        ['See the code', 'https://github.com/Briahana-Mauge/BriListens'],
     ],
 };
 
@@ -78,7 +89,7 @@ const Buttons = ({ title, links }) => (
         {links.map(([label, url]) => (
             <a
                 key={label}
-                className={label === 'Code' ? 'work-btn work-btn-outline' : 'work-btn work-btn-solid'}
+                className={/code/i.test(label) ? 'work-btn work-btn-outline' : 'work-btn work-btn-solid'}
                 href={url}
                 target='_blank'
                 rel='noopener noreferrer'
@@ -122,12 +133,14 @@ export const ScrollUp = () => {
 };
 
 const Projects = () => {
+    const [showStory, setShowStory] = useState(false);
     // Follows the look chosen with the home page switch
     const retro = readChoice();
 
     return (
         <div className={retro ? 'work work-retro' : 'work'}>
             {!retro && <div className='work-accent work-accent-right' aria-hidden='true' />}
+            {!retro && <div className='work-accent-bottom' aria-hidden='true' />}
 
             {/* Retro: yellow on the blue bar, black on the yellow phone background */}
             <Link to='/' className='work-logo' aria-label='BriCoded home'>
@@ -148,7 +161,29 @@ const Projects = () => {
             </nav>
 
             <div className='work-body'>
-                <h1>My bootcamp builds</h1>
+                <h1>My newest build</h1>
+
+                <div className='work-featured work-newest'>
+                    <img src={newest.img} alt={newest.alt} />
+                    <div className='work-featured-text'>
+                        <span className='work-tag'>FEATURED PROJECT</span>
+                        <h2>{newest.title} <small className='work-date'>Launched January 1, 2027</small></h2>
+                        <p className='work-lead'><strong>My CD collection, turned into a website you can listen to.</strong></p>
+                        <p className='work-lead'>A living catalogue of the CDs I own. Play previews, see my favorites, explore the stats, and tell me what to listen to next.</p>
+                        <button
+                            type='button'
+                            className='work-story-toggle'
+                            aria-expanded={showStory}
+                            aria-controls='brilistens-story'
+                            onClick={() => setShowStory(!showStory)}
+                        >{showStory ? 'Hide the story' : 'The story behind it'} <span aria-hidden='true'>{showStory ? '\u2212' : '+'}</span></button>
+                        <p id='brilistens-story' className='work-story' hidden={!showStory}>I come from a family of musicians, artists, and DJs, and I still buy CDs. I built BriListens to share the ones I own, with a look inspired by the 2000s: silver chrome, glossy buttons, and a disc sliding out of every case.</p>
+                        <p className='work-meta'>React, TypeScript, Vite, Firebase, Netlify</p>
+                        <Buttons title={newest.title} links={newest.links} />
+                    </div>
+                </div>
+
+                <h2 className='work-section'>My bootcamp builds</h2>
 
                 <div className='work-featured'>
                     <img src={featured.img} alt={featured.alt} />

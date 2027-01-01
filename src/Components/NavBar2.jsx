@@ -5,7 +5,7 @@ import '../CSS/NavBar.css';
 import { connect } from 'react-redux';
 // import Contact from './Contact';
 import logoBlack from '../logoBlack.svg';
-import crownYellow from '../crown_yellow.PNG';
+import crownYellow from '../crown_home.png';
 import crownBlack from '../crown_black.PNG';
 const NavBar = (props) => {
 

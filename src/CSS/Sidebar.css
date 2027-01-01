@@ -109,4 +109,4 @@ body {
 .bm-menu-wrap[aria-hidden="false"] { transition-property: transform !important; }
 
 /* Home page: yellow chip behind the menu icon so it shows on blue and on yellow */
-body:has(.home-split) .bm-burger-button { box-shadow: 0 0 0 6px #EFF885; background: #EFF885; border-radius: 2px; }
+body:has(.home-split) .bm-burger-button { box-shadow: 0 0 0 6px #FAF351; background: #FAF351; border-radius: 2px; }
