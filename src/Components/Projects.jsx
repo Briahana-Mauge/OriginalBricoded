@@ -177,7 +177,7 @@ const Projects = () => {
                             aria-controls='brilistens-story'
                             onClick={() => setShowStory(!showStory)}
                         >{showStory ? 'Hide the story' : 'The story behind it'} <span aria-hidden='true'>{showStory ? '\u2212' : '+'}</span></button>
-                        <p id='brilistens-story' className='work-story' hidden={!showStory}>I come from a family of musicians, artists, and DJs, and I still buy CDs. I built BriListens to share the ones I own, with a look inspired by the 2000s: silver chrome, glossy buttons, and a disc sliding out of every case.</p>
+                        <p id='brilistens-story' className='work-story' hidden={!showStory}>I was talking to my brother about replacing the CDs I had when I was younger. Along the way, I accidentally bought an album I already owned. Twice! My CDs live in a binder, but I'm usually online when I'm shopping for more. So I built BriListens to keep track, with a 2000s look: silver chrome, glossy buttons, and a disc sliding out of every case. Now I can check before it happens a third time.</p>
                         <p className='work-meta'>React, TypeScript, Vite, Firebase, Netlify</p>
                         <Buttons title={newest.title} links={newest.links} />
                     </div>
