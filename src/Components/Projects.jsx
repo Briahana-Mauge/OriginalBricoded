@@ -29,7 +29,7 @@ const newest = {
     img: BriListens,
     alt: 'The BriListens collection page, with album covers in CD cases and a search box and filters above them',
     links: [
-        ['Visit the site', 'https://brilistens.bricoded.com'],
+        ['Visit the site', 'https://brilistens.bricoded.com/?utm_source=bricoded'],
         ['See the code', 'https://github.com/Briahana-Mauge/BriListens'],
     ],
 };
